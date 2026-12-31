@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NOTE — Module 04: Subnetting, Routing, VLANs & Router Security</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Module 04 — Subnetting, Routing, VLANs & Router Security</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-12-31</dd>
+            </div>
+            <div>
+                <dt>Module</dt>
+                <dd>04</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>complete</dd>
+            </div>
+            <div>
+                <dt>Time spent</dt>
+                <dd>—</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Objective</h2>
+            <p>Master advanced IPv4/IPv6 subnetting strategies, understand routing protocols and VLAN segmentation, and apply essential router hardening techniques to secure network infrastructure.</p>
+
+            <h2>2. Theory &amp; mechanism</h2>
+
+            <h3>2.1. Subnetting (FLSM vs. VLSM) &amp; Supernetting</h3>
+
+            <p><strong>Subnetting:</strong> Splitting one large network into smaller subnetworks (borrowing host bits to create network bits).</p>
+            <ul>
+                <li><strong>FLSM (Fixed Length Subnet Mask):</strong> Every subnet gets the exact same size and subnet mask. Simple but wastes IPs if departments have varying needs (e.g., one needs 50 hosts, another needs 5).</li>
+                <li><strong>VLSM (Variable Length Subnet Mask):</strong> Subnets get different sizes based on exact department needs. Maximizes IP efficiency by allocating only what is necessary.</li>
+            </ul>
+
+            <p><strong>Supernetting (Route Aggregation):</strong> The reverse of subnetting—combining multiple small contiguous networks into one larger network (converting network bits back into host bits). Used by ISPs to shrink giant routing tables.</p>
+
+            <h3>2.1.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>IPv6 Subnetting Rule:</strong> A standard LAN subnet is always <code>/64</code> (first 64 bits = network prefix, last 64 bits = interface ID). ISPs typically give enterprises a <code>/48</code>, leaving 16 bits (65,536 subnets) for internal subnetting!</li>
+            </ul>
+
+            <h3>2.2. Static vs. Dynamic Routing</h3>
+
+            <p><strong>Routing:</strong> Choosing the best path for packets from source to destination across networks.</p>
+
+            <p><strong>Static Routing:</strong> Admin manually types routes into the routing table.
+            <br><em>Pros:</em> Best for small, unchanging networks; zero CPU/bandwidth overhead.
+            <br><em>Cons:</em> Doesn't adapt if a cable breaks.</p>
+
+            <p><strong>Dynamic Routing:</strong> Routers automatically share routing tables and recalculate paths in real time if a link goes down.
+            <br><em>Best for:</em> Large, changing networks.</p>
+
+            <h3>2.2.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Common Dynamic Routing Protocols:</strong>
+                    <ul>
+                        <li><strong>RIP (Routing Information Protocol):</strong> Distance-vector, uses hop count. Simple but slow convergence.</li>
+                        <li><strong>OSPF (Open Shortest Path First):</strong> Link-state, uses fastest bandwidth/cost. Used inside an organization (IGP).</li>
+                        <li><strong>BGP (Border Gateway Protocol):</strong> Path-vector. The routing protocol of the entire Internet (EGP).</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>2.3. VLANs, 802.1Q Trunking &amp; VTP</h3>
+
+            <p><strong>VLAN (Virtual LAN):</strong> Logically divides one physical switch into multiple isolated broadcast domains (e.g., separating Accounting, Shipping, and Support) to boost security and reduce congestion.</p>
+
+            <p><strong>802.1Q Trunking:</strong> Allows traffic from multiple VLANs to travel across a single physical cable between two switches by inserting a 4-byte VLAN tag into the Ethernet frame.</p>
+
+            <p><strong>VTP (VLAN Trunking Protocol) — 3 Modes:</strong></p>
+            <ul>
+                <li><strong>Server Mode (Default):</strong> Can create, modify, and delete VLANs, and broadcasts updates to other switches.</li>
+                <li><strong>Client Mode:</strong> Receives and syncs VLAN updates from the Server; cannot manually create/edit VLANs.</li>
+                <li><strong>Transparent Mode:</strong> Ignores VTP updates for itself (manages only its own local VLANs), but forwards VTP advertisements through its trunk ports to other switches.</li>
+            </ul>
+
+            <h3>2.3.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Inter-VLAN Routing:</strong> Because VLANs are isolated at Layer 2, devices in VLAN 10 cannot talk to VLAN 20 without a Layer 3 device (a Router or Layer 3 Switch — often called Router-on-a-Stick).</li>
+                <li><strong>VLAN Hopping Attack:</strong> An ethical hacking classic—attackers abuse misconfigured trunk ports (DTP) or send double-tagged 802.1Q frames to jump from a guest VLAN into a restricted admin VLAN.</li>
+            </ul>
+
+            <h3>2.4. NAT, SSL/TLS VPNs &amp; Router Security</h3>
+
+            <p><strong>NAT (Network Address Translation):</strong> Translates multiple internal private IP addresses into one public IP address to access the Internet. Saves public IPv4 addresses and hides internal device IPs from outsiders.</p>
+
+            <p><strong>VPN (Virtual Private Network):</strong> Creates an encrypted tunnel over an untrusted network (like public Wi-Fi or the Internet) to protect against Man-in-the-Middle (MitM) and sniffing attacks.</p>
+            <ul>
+                <li><strong>SSL/TLS Portal VPN (Clientless):</strong> Accessed directly through a web browser; easy to deploy, no software install, limited to web apps.</li>
+                <li><strong>SSL/TLS Tunnel VPN:</strong> Uses a lightweight client/plugin to tunnel all device traffic (not just browser traffic) into the corporate network.</li>
+            </ul>
+
+            <p><strong>Router Hardening Checklist (From Your Slides):</strong></p>
+            <ol>
+                <li>Change default admin username/password (admin/admin).</li>
+                <li>Use WPA3 (or WPA2) Wi-Fi encryption.</li>
+                <li>Keep router firmware updated.</li>
+                <li>Disable Remote Management (prevents external internet login attempts).</li>
+                <li>Disable WPS (Wi-Fi Protected Setup — vulnerable to brute-force PIN attacks).</li>
+                <li>Enable the built-in firewall and isolate guests on a Guest Network.</li>
+            </ol>
+
+            <p><strong>MAC Address Filtering:</strong> Allows or blocks devices based on their hardware MAC address.</p>
+
+            <h3>2.4.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>PAT (Port Address Translation / NAT Overload):</strong> When thousands of home/office devices share one single public IP simultaneously, the router tracks each session using unique source port numbers. This specific type of NAT is called PAT.</li>
+                <li><strong>Why MAC Filtering Alone Is Weak:</strong> In ethical hacking, MAC filtering is easily bypassed using MAC Spoofing (changing your network card's MAC address in Kali Linux with <code>macchanger</code> to match an allowed device). Never rely on it as your sole security control!</li>
+            </ul>
+
+            <h2>3. Lab setup</h2>
+            <ul>
+                <li>Attacker: Kali VM, snapshot <code>pre-lab</code></li>
+                <li>Target: Metasploitable 2, IP to be assigned in lab session</li>
+                <li>Network mode: Host-only</li>
+            </ul>
+
+            <h2>4. Walkthrough</h2>
+            <p>Not applicable for this theoretical module. Hands-on walkthroughs will follow in subsequent labs, including VLAN configuration and router hardening.</p>
+
+            <h2>5. Reading the output</h2>
+            <p>Not applicable for this theoretical module.</p>
+
+            <figure>
+                <img src="../assets/img/note-04-01.png" alt="VLAN and Trunking Diagram">
+                <figcaption>Fig 1 — VLAN segmentation and 802.1Q trunking between switches</figcaption>
+            </figure>
+
+            <h2>6. Detection</h2>
+            <p>Not applicable for this theoretical module. Detection mechanisms will be covered in the Security Testing lab module.</p>
+
+            <h2>7. Mitigation</h2>
+            <p>Not applicable for this theoretical module. Mitigation strategies will be covered in the Security Testing lab module.</p>
+
+            <h2>8. Questions I could now answer in an interview</h2>
+            <ul>
+                <li>What is the difference between FLSM and VLSM? <em>Answer: FLSM divides a network into equal-sized subnets, which can waste IPs. VLSM allows variable-sized subnets based on actual host requirements, maximizing IP efficiency.</em></li>
+                <li>What is the standard IPv6 subnet size for a LAN? <em>Answer: /64. The first 64 bits are the network prefix, and the last 64 bits are the interface ID.</em></li>
+                <li>Name three dynamic routing protocols and their primary use cases. <em>Answer: RIP (distance-vector, hop count, simple/small networks), OSPF (link-state, bandwidth/cost, enterprise internal networks), BGP (path-vector, Internet routing).</em></li>
+                <li>How does Inter-VLAN routing work? <em>Answer: Since VLANs are isolated at Layer 2, a Layer 3 device (Router or Layer 3 Switch) is required to route traffic between them. This is often implemented using "Router-on-a-Stick" with 802.1Q trunking.</em></li>
+                <li>Why is MAC filtering not a strong security control? <em>Answer: MAC addresses can be easily spoofed. An attacker can use tools like <code>macchanger</code> in Kali Linux to mimic an allowed MAC address, bypassing the filter.</em></li>
+            </ul>
+
+            <h2>9. Errors &amp; fixes</h2>
+            <ul>
+                <li>Confused VTP Server and Client roles → Server creates/edits VLANs, Client only syncs → Remember: "Server is the boss, Client obeys."</li>
+                <li>Forgot that Supernetting combines networks → Subnetting splits, Supernetting combines → Remember: "Subnetting shrinks, Supernetting aggregates."</li>
+            </ul>
+
+            <h2>10. Gaps &amp; next actions</h2>
+            <ul>
+                <li>[ ] Practice VLSM subnetting calculations with varying host requirements</li>
+                <li>[ ] Configure basic VLANs and Inter-VLAN routing on a simulated switch/router</li>
+                <li>[ ] Topic to revisit after next class: VLAN Hopping attack mitigation techniques</li>
+            </ul>
+
+            <h2>11. Sources</h2>
+            <ul>
+                <li>Class 4 course slides (uploaded by instructor)</li>
+                <li>Cisco Networking Academy Materials</li>
+                <li>EC-Council CEH v12 Course Manual, Module 4</li>
+            </ul>
+
+            <h2>12. Review log</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Recall score</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>2026-12-31</td>
+                    <td>blank-page rebuild: 8/10</td>
+                    <td>VTP modes need quick review; otherwise solid on VLANs and routing</td>
+                </tr>
+            </table>
+        </article>
+
+        <footer>Note 04 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>

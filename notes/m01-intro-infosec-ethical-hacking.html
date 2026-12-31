@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NOTE — Class 1: Security Fundamentals, Vulnerability Management, Security Testing & Networking Basics</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Module 01 — Security Fundamentals, Vulnerability Management, Security Testing & Networking Basics</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-12-31</dd>
+            </div>
+            <div>
+                <dt>Module</dt>
+                <dd>01</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>complete</dd>
+            </div>
+            <div>
+                <dt>Time spent</dt>
+                <dd>—</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Objective</h2>
+            <p>Understand the foundational pillars of cybersecurity, identify and classify vulnerabilities using industry standards (CVE/CVSS), differentiate between security testing approaches, and map network architectures to their real-world security implications.</p>
+
+            <h2>2. Theory &amp; mechanism</h2>
+
+            <h3>2.1. Security Fundamentals &amp; Ethical Hacking</h3>
+
+            <p><strong>What Cyber Security Protects Against:</strong> Three unauthorized actions — Access, Deletion, and Modification.</p>
+
+            <p><strong>Vulnerability vs. Threat vs. Risk:</strong></p>
+            <ul>
+                <li><strong>Vulnerability:</strong> A weakness or flaw in a system (e.g., an unlocked door or unpatched software).</li>
+                <li><strong>Threat:</strong> Anything that can exploit that weakness (e.g., a burglar or malware).</li>
+                <li><strong>Risk:</strong> The potential damage when a threat meets a vulnerability. Mathematically, <em>Risk = Threat × Vulnerability</em>.</li>
+            </ul>
+
+            <p><strong>The CIA Triad + Non-Repudiation:</strong></p>
+            <ul>
+                <li><strong>Confidentiality (Privacy):</strong> Only authorized people can see data (e.g., encryption, MFA).</li>
+                <li><strong>Integrity (Trust):</strong> Data has not been altered (e.g., cryptographic hashing).</li>
+                <li><strong>Availability (Uptime):</strong> Systems work when needed (e.g., cloud redundancy, DDoS protection).</li>
+                <li><strong>Non-Repudiation (Proof):</strong> A sender cannot deny sending a message (e.g., digital signatures).</li>
+            </ul>
+
+            <p><strong>5 Phases of Ethical Hacking:</strong></p>
+            <ol>
+                <li><strong>Reconnaissance / Footprinting:</strong> Gathering info before attacking.</li>
+                <li><strong>Scanning:</strong> Finding open ports, services, and weak entry points (e.g., Nmap).</li>
+                <li><strong>Gaining Access:</strong> Exploiting a flaw and escalating privileges.</li>
+                <li><strong>Maintaining Access:</strong> Keeping a backdoor open (e.g., rootkits, Trojans).</li>
+                <li><strong>Clearing Tracks:</strong> Hiding evidence (clearing logs, cache, closing ports).</li>
+            </ol>
+            <p><em>Memory Hook: Real Security Guards Monitor Closely.</em></p>
+
+            <h3>2.1.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Hacker Hat Types:</strong>
+                    <ul>
+                        <li><strong>White Hat:</strong> Authorized ethical hackers.</li>
+                        <li><strong>Black Hat:</strong> Malicious criminals.</li>
+                        <li><strong>Gray Hat:</strong> Hack without permission, often report flaws without malicious intent.</li>
+                    </ul>
+                </li>
+                <li><strong>Active vs. Passive Reconnaissance:</strong>
+                    <ul>
+                        <li><strong>Passive:</strong> Gathers info without touching the target (WHOIS, Google dorking).</li>
+                        <li><strong>Active:</strong> Directly interacts with the target (pinging, port scanning).</li>
+                    </ul>
+                </li>
+                <li><strong>Authorization Rule:</strong> The only legal difference between an ethical hacker and a malicious hacker is <em>written permission (Rules of Engagement)</em> before starting.</li>
+            </ul>
+
+            <h3>2.2. Vulnerabilities, CVE &amp; CVSS</h3>
+
+            <p><strong>6 Vulnerability Categories:</strong> Human error, design flaws, configuration issues, third-party components, unpatched software, and zero-day vulnerabilities.</p>
+
+            <p><strong>CVE (Common Vulnerabilities and Exposures):</strong> A unique ID tag for a known security flaw, formatted as CVE-YYYY-NNNN (e.g., CVE-2017-0144 for EternalBlue).</p>
+
+            <p><strong>CVSS (Common Vulnerability Scoring System):</strong> Scores vulnerability severity from 0.0 to 10.0:</p>
+            <ul>
+                <li><strong>0.0:</strong> None</li>
+                <li><strong>0.1 – 3.9:</strong> Low</li>
+                <li><strong>4.0 – 6.9:</strong> Medium</li>
+                <li><strong>7.0 – 8.9:</strong> High</li>
+                <li><strong>9.0 – 10.0:</strong> Critical</li>
+            </ul>
+
+            <h3>2.2.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>CVE vs. CVSS Distinction:</strong> CVE names the flaw (the ID card); CVSS rates how dangerous it is (the report card).</li>
+                <li><strong>Zero-Day Definition:</strong> A flaw unknown to the software vendor with zero days of patch availability.</li>
+                <li><strong>Who manages CVE:</strong> MITRE maintains the CVE list, while NIST hosts the National Vulnerability Database (NVD) with CVSS scores.</li>
+            </ul>
+
+            <h3>2.3. Security Testing &amp; Approaches</h3>
+
+            <p><strong>4 Main Goals:</strong> Identify assets → Identify threats/vulnerabilities → Evaluate risk → Perform remediation.</p>
+
+            <p><strong>3 Testing Approaches (Based on Tester Knowledge):</strong></p>
+            <ul>
+                <li><strong>Black Box:</strong> Zero internal knowledge (simulates an external attacker).</li>
+                <li><strong>White Box:</strong> Full knowledge of source code and architecture.</li>
+                <li><strong>Gray Box:</strong> Partial knowledge (e.g., standard user login credentials).</li>
+            </ul>
+
+            <h3>2.3.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Vulnerability Assessment vs. Penetration Testing:</strong> Vulnerability Scanning finds and lists potential flaws (automated). Penetration Testing actively exploits those flaws to prove real-world impact.</li>
+            </ul>
+
+            <h3>2.4. Networking Basics, Topologies &amp; Architectures</h3>
+
+            <p><strong>Network Scope (Smallest to Largest):</strong></p>
+            <ul>
+                <li><strong>PAN (Personal Area Network):</strong> Connects personal devices within a few meters (e.g., Bluetooth earbuds to your phone).</li>
+                <li><strong>LAN (Local Area Network):</strong> Single home, office, or building (wired or wireless).</li>
+                <li><strong>MAN (Metropolitan Area Network):</strong> Across an entire town or city.</li>
+                <li><strong>WAN (Wide Area Network):</strong> Across countries or continents (e.g., the Internet).</li>
+            </ul>
+
+            <p><strong>Physical Topologies (How cables/devices physically connect):</strong></p>
+            <ul>
+                <li><strong>Bus:</strong> Single shared backbone cable; if the main cable breaks, the whole network goes down.</li>
+                <li><strong>Ring:</strong> Each device connects to two neighbors in a circle; one break collapses the ring.</li>
+                <li><strong>Star:</strong> All devices connect to a central hub or switch (most common in modern offices).</li>
+                <li><strong>Mesh:</strong> Every device connects directly to multiple other devices (high redundancy).</li>
+            </ul>
+
+            <p><strong>Logical Topologies (How data actually travels):</strong></p>
+            <ul>
+                <li><strong>Broadcast:</strong> Data is sent to every host on the network at once.</li>
+                <li><strong>Token-Passing:</strong> A digital token moves in a circle; only the device holding the token can send data (prevents collisions).</li>
+            </ul>
+
+            <p><strong>Network Architectures:</strong></p>
+            <ul>
+                <li><strong>Peer-to-Peer (P2P):</strong> All computers are equals with no central server; cheap for small setups, hard to secure centrally.</li>
+                <li><strong>Client/Server:</strong> A central server manages security, files, and resources for client devices.</li>
+            </ul>
+
+            <h3>2.4.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Hybrid &amp; Tree Topologies:</strong> Combining two physical topologies (like Star + Bus) used in large enterprise networks.</li>
+                <li><strong>Hub vs. Switch in Star Topology:</strong> A Hub broadcasts data to everyone (insecure, easy to sniff). A Switch sends data only to the intended device's MAC address.</li>
+            </ul>
+
+            <h2>3. Lab setup</h2>
+            <p>Not applicable for this theoretical module. Future labs will involve:</p>
+            <ul>
+                <li>Attacker: Kali VM, snapshot <code>pre-lab</code></li>
+                <li>Target: Metasploitable 2, IP to be assigned in lab session</li>
+                <li>Network mode: Host-only</li>
+            </ul>
+
+            <h2>4. Walkthrough</h2>
+            <p>Not applicable for this theoretical module. Hands-on walkthroughs will follow in subsequent labs.</p>
+
+            <h2>5. Reading the output</h2>
+            <p>Not applicable for this theoretical module.</p>
+
+            <figure>
+                <img src="../assets/img/note-01-01.png" alt="CIA Triad diagram">
+                <figcaption>Fig 1 — The CIA Triad with Non-Repudiation as the fourth pillar</figcaption>
+            </figure>
+
+            <h2>6. Detection</h2>
+            <p>Not applicable for this theoretical module. Detection mechanisms will be covered in the Vulnerability Management lab module.</p>
+
+            <h2>7. Mitigation</h2>
+            <p>Not applicable for this theoretical module. Mitigation strategies will be covered in the Security Testing lab module.</p>
+
+            <h2>8. Questions I could now answer in an interview</h2>
+            <ul>
+                <li>If a server has an unpatched bug (CVE-2017-0144) rated 9.8, which is the vulnerability, which is the CVSS severity, and what happens to Risk if no attacker ever reaches that server? <em>Answer: The unpatched bug is the vulnerability; 9.8 (Critical) is the CVSS severity. Risk remains theoretical if no attacker can reach it—vulnerability without an exploitable path does not translate to active risk.</em></li>
+                <li>Which pillar of the CIA Triad is broken during a DDoS attack, and which is broken during ransomware encryption? <em>Answer: DDoS breaks Availability. Ransomware encryption breaks Integrity (data is deliberately altered) and Confidentiality is not necessarily broken, but the impact is on Integrity and Availability.</em></li>
+                <li>What is the difference between Vulnerability Scanning and Penetration Testing? <em>Answer: Vulnerability Scanning is automated and identifies/lists potential flaws. Penetration Testing actively exploits those flaws to prove real-world impact and demonstrate actual business risk.</em></li>
+                <li>In a Star topology, what happens if one computer's cable breaks versus if the central switch fails? <em>Answer: If one cable breaks, only that device loses connectivity. If the central switch fails, the entire network segment goes down.</em></li>
+            </ul>
+
+            <h2>9. Errors &amp; fixes</h2>
+            <ul>
+                <li>Confused CVE and CVSS → CVE is the identifier (name), CVSS is the severity score (rating) → Remember: "CVE names it, CVSS ranks it."</li>
+                <li>Misunderstood "Risk = Threat × Vulnerability" as literal math → It's conceptual: a vulnerability alone is low risk; a threat alone is low risk; only when both meet does real risk materialize.</li>
+            </ul>
+
+            <h2>10. Gaps &amp; next actions</h2>
+            <ul>
+                <li>[ ] Practice identifying vulnerabilities in a live scan output using CVE lookup</li>
+                <li>[ ] Run a basic Nmap scan on a host-only lab VM to understand active reconnaissance</li>
+                <li>[ ] Topic to revisit after next class: CVE search and CVSS scoring practice</li>
+            </ul>
+
+            <h2>11. Sources</h2>
+            <ul>
+                <li>Class 1 course slides (uploaded by instructor)</li>
+                <li>MITRE CVE Database: cve.mitre.org</li>
+                <li>NIST National Vulnerability Database: nvd.nist.gov</li>
+                <li>EC-Council CEH v12 Course Manual, Module 1</li>
+            </ul>
+
+            <h2>12. Review log</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Recall score</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>2026-12-31</td>
+                    <td>blank-page rebuild: 8/10</td>
+                    <td>Forgot to mention PAN (Personal Area Network) initially; otherwise solid on all 4 modules</td>
+                </tr>
+            </table>
+        </article>
+
+        <footer>Note 01 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>

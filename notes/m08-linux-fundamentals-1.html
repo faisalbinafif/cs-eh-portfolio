@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NOTE — Module 08: Linux Fundamentals, Architecture & Kali Setup</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Module 08 — Linux Fundamentals, Architecture & Kali Setup</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-12-31</dd>
+            </div>
+            <div>
+                <dt>Module</dt>
+                <dd>08</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>complete</dd>
+            </div>
+            <div>
+                <dt>Time spent</dt>
+                <dd>—</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Objective</h2>
+            <p>Distinguish between Unix and Linux, understand the Linux kernel architecture and directory structure (FHS), and configure a safe home lab environment using VirtualBox and Kali Linux.</p>
+
+            <h2>2. Theory &amp; mechanism</h2>
+
+            <h3>2.1. Unix vs. Linux &amp; Popular Distributions</h3>
+
+            <p><strong>Unix (1970s, AT&amp;T Bell Labs):</strong> Proprietary, multi-user, multitasking OS written in C by Ken Thompson and Dennis Ritchie.</p>
+
+            <p><strong>Linux (1991, Linus Torvalds):</strong> Free, open-source, "Unix-like" kernel built from scratch (contains zero original Unix code). A complete OS requires bundling the <strong>Linux Kernel + GNU tools + Package Manager + Desktop</strong> = a Linux Distribution (Distro).</p>
+
+            <p><strong>Distro Families to Know:</strong></p>
+            <ul>
+                <li><strong>Debian Family (uses .deb / apt):</strong>
+                    <ul>
+                        <li><strong>Ubuntu:</strong> Beginner/developer standard.</li>
+                        <li><strong>Linux Mint:</strong> Windows-like Cinnamon desktop.</li>
+                        <li><strong>Debian:</strong> Ultra-stable servers.</li>
+                        <li><strong>Kali Linux:</strong> Penetration testing &amp; forensics.</li>
+                    </ul>
+                </li>
+                <li><strong>Red Hat Family (uses .rpm / dnf):</strong>
+                    <ul>
+                        <li><strong>RHEL (Red Hat Enterprise Linux):</strong> Commercial enterprise standard.</li>
+                        <li><strong>Fedora:</strong> Cutting-edge testing ground.</li>
+                        <li><strong>Rocky Linux:</strong> Free RHEL clone.</li>
+                    </ul>
+                </li>
+                <li><strong>DIY / Rolling Release:</strong>
+                    <ul>
+                        <li><strong>Arch Linux:</strong> Minimalist, continuous updates, built from CLI.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>2.2. Linux Architecture (Inside-Out Rings)</h3>
+
+            <p>Think of Linux as 4 concentric rings (shown in your slide's green circle diagram):</p>
+            <ol>
+                <li><strong>Hardware (Core):</strong> Physical CPU, RAM, disk, and I/O devices.</li>
+                <li><strong>Kernel:</strong> The brain—manages CPU scheduling, memory, device drivers, and system calls.</li>
+                <li><strong>Shell (e.g., bash, zsh):</strong> Command-line interpreter that translates human commands into kernel instructions.</li>
+                <li><strong>Applications &amp; Utilities (Outer Ring):</strong> User programs (nmap, wireshark, browsers) and system libraries (glibc).</li>
+            </ol>
+
+            <h3>2.3. Linux Directory Structure (FHS — Everything Starts at /)</h3>
+
+            <p>Unlike Windows (C:\, D:\), Linux uses a single inverted tree starting at <code>/</code> (Root), and treats everything as a file (even hard drives and keyboards!).</p>
+
+            <ul>
+                <li><code>/</code> (Root): Top of the entire filesystem.</li>
+                <li><code>/root</code>: Home folder only for the root superuser (NOT <code>/home/root</code>!).</li>
+                <li><code>/home</code>: Personal folders for normal users (e.g., <code>/home/kali</code>).</li>
+                <li><code>/bin</code> &amp; <code>/sbin</code>: Essential command binaries (<code>ls</code>, <code>cp</code> in <code>/bin</code>; admin/root commands like <code>fdisk</code>, <code>iptables</code> in <code>/sbin</code>).</li>
+                <li><code>/etc</code>: System configuration files (e.g., <code>/etc/passwd</code>, <code>/etc/shadow</code>, <code>/etc/ssh/sshd_config</code>).</li>
+                <li><code>/var</code>: Variable data that constantly grows—especially system logs in <code>/var/log</code>.</li>
+                <li><code>/tmp</code>: Temporary scratch space (world-writable; cleared on reboot).</li>
+                <li><code>/dev</code>: Device files representing hardware (e.g., <code>/dev/sda1</code> for hard drive partitions).</li>
+                <li><code>/opt</code>: Optional third-party software packages.</li>
+                <li><code>/boot</code>: Bootloader (GRUB) and Linux kernel image (<code>vmlinuz</code>).</li>
+            </ul>
+
+            <h3>2.3.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>/proc (Virtual Process Directory):</strong> Not listed in your slide's FHS list, but huge in ethical hacking—<code>/proc</code> lives purely in RAM and exposes live running process details (<code>/proc/&lt;PID&gt;</code>) and kernel info (<code>/proc/cpuinfo</code>, <code>/proc/version</code>).</li>
+                <li><strong>Case Sensitivity:</strong> Unlike Windows, Linux paths are strictly case-sensitive (<code>Desktop</code> and <code>desktop</code> are two completely different folders).</li>
+            </ul>
+
+            <h3>2.4. VirtualBox &amp; Kali Linux Home Lab Setup</h3>
+
+            <p><strong>Why VirtualBox:</strong> Runs isolated guest VMs inside your host OS safely without repartitioning drives.</p>
+
+            <p><strong>Resource Rule:</strong> Allocate roughly 1/3 of your host RAM and CPU to Kali (e.g., 4 GB RAM and 2 CPU cores on a 12–16 GB laptop).</p>
+
+            <p><strong>2 Installation Methods for Kali:</strong></p>
+            <ol>
+                <li><strong>Pre-built VirtualBox Image (.7z / .vdi — Shown in your slide):</strong> Unzip and attach the existing virtual hard disk under Storage → Controller: SATA. Default login: <code>kali</code> / <code>kali</code>.</li>
+                <li><strong>Installer .iso Image:</strong> Boot from ISO and walk through disk partitioning and package selection manually.</li>
+            </ol>
+
+            <h3>2.4.1. Exam &amp; Lab Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>VirtualBox Network Modes (Crucial for Your Home Lab!):</strong>
+                    <ul>
+                        <li><strong>NAT:</strong> VM gets internet through your host, but is hidden from your host and other VMs.</li>
+                        <li><strong>NAT Network / Host-Only Adapter:</strong> Lets your Kali VM talk directly to your target VMs (like Metasploitable or VulnHub) in an isolated lab!</li>
+                        <li><strong>Bridged Adapter:</strong> Connects the VM directly to your home Wi-Fi router as if it were a separate physical laptop.</li>
+                    </ul>
+                </li>
+                <li><strong>Snapshots:</strong> Always take a Snapshot in VirtualBox right after installing and updating Kali (<code>sudo apt update && sudo apt upgrade</code>) so you can roll back instantly if you ever break something!</li>
+            </ul>
+
+            <h2>3. Lab setup</h2>
+            <ul>
+                <li><strong>Host OS:</strong> Windows 10/11 or macOS</li>
+                <li><strong>Virtualization Software:</strong> Oracle VirtualBox</li>
+                <li><strong>Attacker VM:</strong> Kali Linux (Pre-built image or ISO)</li>
+                <li><strong>Target VM:</strong> Metasploitable 2 or 3</li>
+                <li><strong>Network Mode:</strong> Host-Only Adapter or NAT Network</li>
+            </ul>
+
+            <h2>4. Walkthrough</h2>
+            <p>Not applicable for this theoretical module. Hands-on walkthroughs will follow in subsequent labs, including Kali Linux installation and network configuration.</p>
+
+            <h2>5. Reading the output</h2>
+            <p>Not applicable for this theoretical module.</p>
+
+            <figure>
+                <img src="../assets/img/note-08-01.png" alt="Linux Architecture Rings">
+                <figcaption>Fig 1 — Linux Architecture: Hardware, Kernel, Shell, and Applications</figcaption>
+            </figure>
+
+            <h2>6. Detection</h2>
+            <p>Not applicable for this theoretical module. Detection mechanisms will be covered in the Security Testing lab module.</p>
+
+            <h2>7. Mitigation</h2>
+            <p>Not applicable for this theoretical module. Mitigation strategies will be covered in the Security Testing lab module.</p>
+
+            <h2>8. Questions I could now answer in an interview</h2>
+            <ul>
+                <li>What is the difference between Unix and Linux? <em>Answer: Unix is a proprietary, multi-user OS from the 1970s (AT&amp;T Bell Labs). Linux is a free, open-source, Unix-like kernel created by Linus Torvalds in 1991, which contains no original Unix code.</em></li>
+                <li>What are the 4 layers of Linux architecture? <em>Answer: 1. Hardware, 2. Kernel, 3. Shell, 4. Applications &amp; Utilities.</em></li>
+                <li>Where are system configuration files stored in Linux? <em>Answer: In <code>/etc</code> (e.g., <code>/etc/passwd</code>, <code>/etc/shadow</code>).</em></li>
+                <li>What is the difference between NAT and Host-Only network modes in VirtualBox? <em>Answer: NAT allows the VM to access the internet through the host but hides it. Host-Only allows the VM to communicate with the host and other VMs in an isolated network, which is ideal for lab environments.</em></li>
+                <li>Why are Snapshots important in a lab environment? <em>Answer: Snapshots allow you to revert the VM to a known good state if you break the configuration, saving time on reinstallation.</em></li>
+            </ul>
+
+            <h2>9. Errors &amp; fixes</h2>
+            <ul>
+                <li>Confused <code>/root</code> and <code>/home</code> → <code>/root</code> is for the superuser, <code>/home</code> is for standard users.</li>
+                <li>Forgot case sensitivity → <code>ls</code> is different from <code>LS</code> in Linux.</li>
+            </ul>
+
+            <h2>10. Gaps &amp; next actions</h2>
+            <ul>
+                <li>[ ] Install Kali Linux in VirtualBox using the pre-built image</li>
+                <li>[ ] Practice navigating the Linux directory structure using the terminal</li>
+                <li>[ ] Topic to revisit after next class: Basic Linux command line operations</li>
+            </ul>
+
+            <h2>11. Sources</h2>
+            <ul>
+                <li>Class 8 course slides (uploaded by instructor)</li>
+                <li>Linux Foundation Training Materials</li>
+                <li>EC-Council CEH v12 Course Manual, Module 8</li>
+            </ul>
+
+            <h2>12. Review log</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Recall score</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>2026-12-31</td>
+                    <td>blank-page rebuild: 9/10</td>
+                    <td>Linux architecture and FHS were clear; need to practice VirtualBox network configurations</td>
+                </tr>
+            </table>
+        </article>
+
+        <footer>Note 08 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>

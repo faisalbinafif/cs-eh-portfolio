@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NOTE — Module 07: Cloud Computing & Windows Authentication Protocols</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Module 07 — Cloud Computing & Windows Authentication Protocols</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-12-31</dd>
+            </div>
+            <div>
+                <dt>Module</dt>
+                <dd>07</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>complete</dd>
+            </div>
+            <div>
+                <dt>Time spent</dt>
+                <dd>—</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Objective</h2>
+            <p>Understand the foundational models of cloud computing (NIST characteristics, deployment types, and service levels), identify key cloud security threats, and master the differences between NTLM and Kerberos authentication within Windows Active Directory environments.</p>
+
+            <h2>2. Theory &amp; mechanism</h2>
+
+            <h3>2.1. Cloud Computing Fundamentals &amp; Deployment Models</h3>
+
+            <p><strong>5 Essential Cloud Characteristics (NIST Definition):</strong></p>
+            <ol>
+                <li><strong>On-Demand Self-Service:</strong> Spin up servers/storage automatically without calling a human provider.</li>
+                <li><strong>Broad Network Access:</strong> Accessible from any device (laptop, phone) over the internet.</li>
+                <li><strong>Resource Pooling:</strong> Provider shares multi-tenant hardware across many customers dynamically.</li>
+                <li><strong>Rapid Elasticity:</strong> Scales resources up or down automatically when traffic spikes or drops.</li>
+                <li><strong>Measured Service:</strong> Pay-as-you-go metering based on exact usage.</li>
+            </ol>
+
+            <p><strong>3 Deployment Models:</strong></p>
+            <ul>
+                <li><strong>Private Cloud:</strong> Dedicated to one single organization (highest control/security, highest cost, limited scalability).</li>
+                <li><strong>Public Cloud:</strong> Shared infrastructure rented over the internet (AWS, Azure, GCP — lowest upfront cost, massive scalability).</li>
+                <li><strong>Hybrid Cloud:</strong> Combines Private + Public clouds (e.g., keeping sensitive databases on-premise while bursting web traffic to the public cloud).</li>
+            </ul>
+
+            <p><strong>Cloud Architecture:</strong> Frontend (client browser/app) ↔ Internet ↔ Backend (provider's servers, storage, runtime, management, and security).</p>
+
+            <h3>2.1.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>The 3 Cloud Service Models (IaaS, PaaS, SaaS) &amp; Shared Responsibility:</strong>
+                    <ul>
+                        <li><strong>IaaS (Infrastructure):</strong> You rent virtual servers/networks (e.g., AWS EC2); you secure the OS, apps, and data.</li>
+                        <li><strong>PaaS (Platform):</strong> You deploy code without managing OS patches (e.g., Heroku, Azure App Service).</li>
+                        <li><strong>SaaS (Software):</strong> Ready-to-use apps (e.g., Gmail, Office 365); the provider manages almost everything except your user data and passwords.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>2.2. Cloud Security Pillars &amp; Top Threats</h3>
+
+            <p><strong>4 Pillars of Cloud Security:</strong></p>
+            <ol>
+                <li><strong>Visibility &amp; Compliance:</strong> Asset inventory, logging, and regulatory auditing.</li>
+                <li><strong>Compute-Based Security:</strong> Protecting VMs, containers, and workloads with automated vulnerability patching.</li>
+                <li><strong>Network Protections:</strong> Using micro-segmentation and virtual firewalls to isolate cloud workloads.</li>
+                <li><strong>Identity &amp; Access Management (IAM):</strong> Enforcing AAA (Authentication, Authorization, Accounting) and MFA.</li>
+            </ol>
+
+            <p><strong>Top Cloud Threats:</strong></p>
+            <ul>
+                <li><strong>System Misconfigurations (#1 Cloud Breach Cause):</strong> Over-permissive access roles, default passwords, or publicly exposed storage buckets.</li>
+                <li><strong>Online Account Hacking:</strong> Relying on passwords alone without MFA or location checks.</li>
+                <li><strong>Insider Threats, Malware, Zero-Days &amp; Data Loss:</strong> Accidental data leaks, ransomware encrypting cloud drives, or botched cloud migrations.</li>
+            </ul>
+
+            <h3>2.3. NTLM vs. Kerberos Authentication</h3>
+
+            <p><strong>NTLM (Challenge-Response Hashing):</strong></p>
+            <ol>
+                <li>Client sends plaintext username to server.</li>
+                <li>Server sends back a 16-byte random challenge.</li>
+                <li>Client encrypts that challenge using the user's NTLM password hash and sends it back.</li>
+                <li>Domain Controller (DC) verifies if the encrypted challenge matches.</li>
+            </ol>
+            <p><em>Weakness:</em> Outdated, no mutual authentication, vulnerable to Pass-the-Hash and NTLM Relay attacks.</p>
+
+            <p><strong>Kerberos (Ticket-Based Encryption — Default in Active Directory):</strong></p>
+            <ul>
+                <li>Uses a trusted third party called the <strong>KDC (Key Distribution Center)</strong>, which has two parts: <strong>AS (Authentication Server)</strong> and <strong>TGS (Ticket-Granting Server)</strong>.</li>
+                <li><strong>5-Step Flow:</strong>
+                    <ol>
+                        <li>Client sends login request to AS.</li>
+                        <li>AS verifies user and returns an encrypted <strong>TGT (Ticket-Granting Ticket)</strong> + session key (valid typically for 8–10 hours).</li>
+                        <li>When wanting a specific app/file server, Client sends the TGT to TGS.</li>
+                        <li>TGS returns a specific <strong>Service Ticket (ST)</strong> encrypted with the target server's key.</li>
+                        <li>Client presents the Service Ticket directly to the Application Server to gain access.</li>
+                    </ol>
+                </li>
+            </ul>
+
+            <h3>2.3.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Why Kerberos Beats NTLM:</strong> Kerberos provides Mutual Authentication (both client and server prove their identity), never sends password hashes over the network, and avoids querying the Domain Controller for every single resource request.</li>
+                <li><strong>Kerberos Clock Sync Trap:</strong> Kerberos timestamps expire after 5 minutes to prevent Replay Attacks—if a client's system clock is off by more than 5 minutes from the Domain Controller, login fails!</li>
+                <li><strong>Kerberoasting &amp; Golden Ticket:</strong> Common AD pentest attacks—Kerberoasting cracks service account passwords offline from TGS Service Tickets; a Golden Ticket forges TGTs using the <code>krbtgt</code> account hash.</li>
+            </ul>
+
+            <h3>2.4. Security Identifiers (SID &amp; RID)</h3>
+
+            <p><strong>SID (Security Identifier):</strong> A permanent, unique ID string assigned by Windows to every user, group, or computer (<code>S-1-5-21-&lt;Domain-ID&gt;-&lt;RID&gt;</code>). Even if you rename a user account, its SID stays the same.</p>
+
+            <p><strong>RID (Relative Identifier):</strong> The last number at the end of a SID that identifies the exact object within that computer or domain.</p>
+
+            <p><strong>Must-Know Built-In RIDs:</strong></p>
+            <ul>
+                <li><strong>500:</strong> Built-in Administrator account (always ends in -500, even if renamed!).</li>
+                <li><strong>501:</strong> Built-in Guest account.</li>
+                <li><strong>1000+ (e.g., 1001):</strong> Regular user accounts created after installation.</li>
+            </ul>
+
+            <p><strong>How to Check SIDs:</strong> Run <code>wmic useraccount get name,sid</code> (or <code>whoami /user</code>) in CMD, or inspect <code>HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList</code> in Registry Editor.</p>
+
+            <h2>3. Lab setup</h2>
+            <ul>
+                <li>Attacker: Kali VM, snapshot <code>pre-lab</code></li>
+                <li>Target: Windows Domain Controller VM (e.g., Windows Server 2019/2022)</li>
+                <li>Network mode: Host-only or NAT Network</li>
+            </ul>
+
+            <h2>4. Walkthrough</h2>
+            <p>Not applicable for this theoretical module. Hands-on walkthroughs will follow in subsequent labs, including Kerberos ticket extraction and cloud IAM misconfiguration testing.</p>
+
+            <h2>5. Reading the output</h2>
+            <p>Not applicable for this theoretical module.</p>
+
+            <figure>
+                <img src="../assets/img/note-07-01.png" alt="Kerberos Authentication Flow">
+                <figcaption>Fig 1 — The 5-step Kerberos authentication flow between Client, AS, TGS, and Application Server</figcaption>
+            </figure>
+
+            <h2>6. Detection</h2>
+            <p>Not applicable for this theoretical module. Detection mechanisms will be covered in the Security Testing lab module.</p>
+
+            <h2>7. Mitigation</h2>
+            <p>Not applicable for this theoretical module. Mitigation strategies will be covered in the Security Testing lab module.</p>
+
+            <h2>8. Questions I could now answer in an interview</h2>
+            <ul>
+                <li>What are the 5 NIST cloud characteristics? <em>Answer: On-Demand Self-Service, Broad Network Access, Resource Pooling, Rapid Elasticity, and Measured Service.</em></li>
+                <li>What is the #1 cause of cloud breaches? <em>Answer: System Misconfigurations, such as over-permissive access roles or publicly exposed storage buckets.</em></li>
+                <li>What is the main security advantage of Kerberos over NTLM? <em>Answer: Kerberos provides Mutual Authentication, never sends password hashes over the network, and supports single sign-on via TGTs, whereas NTLM is vulnerable to Pass-the-Hash and Relay attacks.</em></li>
+                <li>What is the RID for the built-in Administrator account? <em>Answer: 500. This RID is constant across all Windows systems, even if the account is renamed.</em></li>
+                <li>Why does Kerberos require clock synchronization? <em>Answer: Kerberos uses timestamps to prevent Replay Attacks. If the client and server clocks differ by more than 5 minutes, the ticket is rejected as invalid.</em></li>
+            </ul>
+
+            <h2>9. Errors &amp; fixes</h2>
+            <ul>
+                <li>Confused IaaS and SaaS responsibilities → In IaaS, you manage the OS; in SaaS, the provider manages everything → Remember: "IaaS is like renting a car (you drive/maintain), SaaS is like taking a taxi (they drive/manage)." </li>
+                <li>Mixed up AS and TGS in Kerberos → AS gives the TGT (ticket for the system); TGS gives the Service Ticket (ticket for a specific app) → Remember: "AS is the Entry, TGS is the Access."</li>
+            </ul>
+
+            <h2>10. Gaps &amp; next actions</h2>
+            <ul>
+                <li>[ ] Practice identifying RIDs using <code>wmic</code> or <code>whoami</code> on a Windows VM</li>
+                <li>[ ] Review Kerberoasting attack mechanics in detail for the pentesting module</li>
+                <li>[ ] Topic to revisit after next class: AWS IAM policy simulation and misconfiguration scanning</li>
+            </ul>
+
+            <h2>11. Sources</h2>
+            <ul>
+                <li>Class 7 course slides (uploaded by instructor)</li>
+                <li>NIST Special Publication 500-292 (Cloud Computing Profile)</li>
+                <li>EC-Council CEH v12 Course Manual, Module 7</li>
+            </ul>
+
+            <h2>12. Review log</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Recall score</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>2026-12-31</td>
+                    <td>blank-page rebuild: 9/10</td>
+                    <td>Kerberos flow was clear; need to review Golden Ticket attack details</td>
+                </tr>
+            </table>
+        </article>
+
+        <footer>Note 07 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>

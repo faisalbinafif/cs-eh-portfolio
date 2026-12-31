@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NOTE — Module 03: ICMP, IP Fragmentation, Subnetting & IPv6</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Module 03 — ICMP, IP Fragmentation, Subnetting & IPv6</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-12-31</dd>
+            </div>
+            <div>
+                <dt>Module</dt>
+                <dd>03</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>complete</dd>
+            </div>
+            <div>
+                <dt>Time spent</dt>
+                <dd>—</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Objective</h2>
+            <p>Master network diagnostic tools (ICMP, ping, traceroute), understand IP fragmentation mechanics, perform IPv4 subnetting calculations, and distinguish between IPv4 and IPv6 architectures.</p>
+
+            <h2>2. Theory &amp; mechanism</h2>
+
+            <h3>2.1. ICMP &amp; Network Diagnostics (ping, tracert, Redirects)</h3>
+
+            <p><strong>ICMP (Internet Control Message Protocol):</strong> A Layer 3 supporting protocol used by routers and hosts to send error reports and operational diagnostics (since IP itself has no built-in error reporting).</p>
+
+            <p><strong>Ping (Echo Request &amp; Echo Reply):</strong> Tests reachability, round-trip latency (ms), and packet loss (%).</p>
+            <ul>
+                <li><strong>Key Windows flags:</strong>
+                    <ul>
+                        <li><code>-t</code>: Ping continuously</li>
+                        <li><code>-n</code>: Number of packets to send</li>
+                        <li><code>-l</code>: Packet buffer size (bytes)</li>
+                        <li><code>-f</code>: Set Don't Fragment flag</li>
+                        <li><code>-i</code>: Set TTL</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <p><strong>Traceroute (tracert on Windows / traceroute on Linux):</strong> Maps every router "hop" between your machine and a destination to pinpoint where a connection slows down or drops.</p>
+
+            <p><strong>ICMP Redirect &amp; Security Risk:</strong> A router tells a host that a better, shorter gateway path exists on the same local subnet.
+            <br><em>Security Flaw:</em> Attackers spoof ICMP Redirect messages to reroute victim traffic through their own machine (Man-in-the-Middle / MitM attack). This is why modern networks disable ICMP redirects.</p>
+
+            <h3>2.1.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>How Traceroute Works Under the Hood:</strong> It sends packets starting with TTL = 1. The first router decrements TTL to 0, drops the packet, and sends back an ICMP Time Exceeded message—revealing its IP. Then it sends TTL = 2, TTL = 3, and so on until reaching the destination!</li>
+                <li><strong>Common ICMP Type Numbers:</strong>
+                    <ul>
+                        <li>Type 8 = Echo Request</li>
+                        <li>Type 0 = Echo Reply</li>
+                        <li>Type 3 = Destination Unreachable</li>
+                        <li>Type 5 = Redirect</li>
+                        <li>Type 11 = Time Exceeded</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>2.2. IP Fragmentation &amp; Reassembly</h3>
+
+            <p><strong>MTU (Maximum Transmission Unit):</strong> The largest packet size a link can carry without splitting—1500 bytes on standard Ethernet.</p>
+
+            <p><strong>Fragmentation:</strong> When a packet is larger than the MTU, a router splits it into smaller fragments (unless the DF / Don't Fragment flag is set).</p>
+
+            <p><strong>Reassembly:</strong> Happens only at the final destination host (never at intermediate routers) using three IPv4 header fields:</p>
+            <ol>
+                <li><strong>Identification:</strong> Groups fragments belonging to the same original packet.</li>
+                <li><strong>Flags (MF - More Fragments):</strong> 1 means more fragments follow; 0 means this is the last fragment.</li>
+                <li><strong>Fragment Offset:</strong> Tells the receiver the exact byte order to stitch the pieces back together.</li>
+            </ol>
+
+            <h3>2.2.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Fragmentation Attacks:</strong> Attackers abuse fragmentation to evade older firewalls/IDS (sending tiny fragments so signatures don't match) or crash systems with overlapping offsets (Teardrop attack).</li>
+            </ul>
+
+            <h3>2.3. IPv4 Classes, Private IPs &amp; Subnetting (CIDR)</h3>
+
+            <p><strong>5 IPv4 Classes (by First Octet):</strong></p>
+            <ul>
+                <li><strong>Class A:</strong> 1 – 126 (Default mask /8 or 255.0.0.0 — huge networks)</li>
+                <li><strong>Class B:</strong> 128 – 191 (Default mask /16 or 255.255.0.0 — medium/large networks)</li>
+                <li><strong>Class C:</strong> 192 – 223 (Default mask /24 or 255.255.255.0 — small LANs)</li>
+                <li><strong>Class D:</strong> 224 – 239 (Reserved for Multicasting)</li>
+                <li><strong>Class E:</strong> 240 – 255 (Reserved for Research / Experimental)</li>
+            </ul>
+
+            <p><strong>3 Private IPv4 Ranges (RFC 1918 — Non-routable on the public Internet):</strong></p>
+            <ul>
+                <li><strong>Class A Private:</strong> 10.0.0.0 – 10.255.255.255 (10.0.0.0/8)</li>
+                <li><strong>Class B Private:</strong> 172.16.0.0 – 172.31.255.255 (172.16.0.0/12)</li>
+                <li><strong>Class C Private:</strong> 192.168.0.0 – 192.168.255.255 (192.168.0.0/16)</li>
+            </ul>
+
+            <p><strong>Subnetting Formulas (Memorize These Two):</strong></p>
+            <ul>
+                <li><strong>Number of Subnets:</strong> <code>2^n</code> (where n = borrowed host bits)</li>
+                <li><strong>Usable Hosts per Subnet:</strong> <code>2^h - 2</code> (where h = remaining host bits; subtract 2 for the Network ID and Broadcast Address)</li>
+            </ul>
+
+            <h3>2.3.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Special Reserved Addresses:</strong>
+                    <ul>
+                        <li><code>127.0.0.0/8</code> (especially <code>127.0.0.1</code>) is the Loopback address (why Class A stops at 126).</li>
+                        <li><code>169.254.0.0/16</code> is APIPA (auto-assigned when DHCP fails).</li>
+                    </ul>
+                </li>
+                <li><strong>How Private IPs Reach the Internet:</strong> Since private IPs are non-routable online, routers use NAT (Network Address Translation) to translate internal private IPs into one public IP.</li>
+            </ul>
+
+            <h3>2.3.2. Solved: The Subnetting Task on Your Slide</h3>
+            <p><strong>Problem:</strong> Split <code>172.16.0.0/16</code> into 8 subnets.</p>
+            <ol>
+                <li><strong>Bits borrowed:</strong> 3 bits (because <code>2³ = 8</code> subnets).</li>
+                <li><strong>New CIDR notation:</strong> /19 (16 + 3 = 19).</li>
+                <li><strong>New Subnet Mask:</strong> 255.255.224.0 (the 3 borrowed bits in the third octet equal 128 + 64 + 32 = 224).</li>
+                <li><strong>Usable host IPs per subnet:</strong> 8,190 (remaining host bits = 32 - 19 = 13 → <code>2¹³ - 2</code> = 8,192 - 2 = 8,190).</li>
+            </ol>
+
+            <h3>2.4. IPv4 vs. IPv6</h3>
+
+            <p><strong>Why IPv6 Exists:</strong> IPv4's 32-bit space (~4.3 billion addresses) ran out; IPv6 uses 128-bit hexadecimal addresses (~340 undecillion addresses) separated by colons (e.g., <code>3FFE:F200:0234::/48</code>).</p>
+
+            <p><strong>Key Differences:</strong> IPv6 eliminates the need for NAT, has a simplified fixed header for faster routing, and uses Multicast instead of Broadcast.</p>
+
+            <h3>2.4.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>IPv6 Address Shortening Rules:</strong>
+                    <ol>
+                        <li>Drop leading zeros in each 4-digit block (0234 → 234).</li>
+                        <li>Replace one consecutive run of all-zero blocks with <code>::</code>.</li>
+                    </ol>
+                </li>
+                <li><strong>Dual-Stack:</strong> Running both IPv4 and IPv6 simultaneously on a device during the global transition.</li>
+            </ul>
+
+            <h2>3. Lab setup</h2>
+            <ul>
+                <li>Attacker: Kali VM, snapshot <code>pre-lab</code></li>
+                <li>Target: Metasploitable 2, IP to be assigned in lab session</li>
+                <li>Network mode: Host-only</li>
+            </ul>
+
+            <h2>4. Walkthrough</h2>
+            <p>Not applicable for this theoretical module. Hands-on walkthroughs will follow in subsequent labs, including subnetting practice and packet analysis.</p>
+
+            <h2>5. Reading the output</h2>
+            <p>Not applicable for this theoretical module.</p>
+
+            <figure>
+                <img src="../assets/img/note-03-01.png" alt="IPv4 Header and Fragmentation Diagram">
+                <figcaption>Fig 1 — IPv4 Header fields relevant to fragmentation and ICMP integration</figcaption>
+            </figure>
+
+            <h2>6. Detection</h2>
+            <p>Not applicable for this theoretical module. Detection mechanisms will be covered in the Security Testing lab module.</p>
+
+            <h2>7. Mitigation</h2>
+            <p>Not applicable for this theoretical module. Mitigation strategies will be covered in the Security Testing lab module.</p>
+
+            <h2>8. Questions I could now answer in an interview</h2>
+            <ul>
+                <li>How does Traceroute work? <em>Answer: It sends packets with incrementally increasing TTL values (1, 2, 3...). Each router that receives a packet with TTL=0 drops it and sends back an ICMP Time Exceeded message, revealing its IP address. This continues until the destination is reached.</em></li>
+                <li>What is the security risk of ICMP Redirect messages? <em>Answer: Attackers can spoof ICMP Redirect messages to trick a host into sending traffic through an attacker-controlled machine, enabling a Man-in-the-Middle (MitM) attack. Modern networks disable ICMP redirects to prevent this.</em></li>
+                <li>Where does IP fragmentation reassembly occur? <em>Answer: Only at the final destination host. Intermediate routers never reassemble fragments; they just forward them.</em></li>
+                <li>Calculate the subnet for 192.168.1.0/24 if we borrow 2 bits. <em>Answer: New CIDR is /26. Subnet mask is 255.255.255.192. Number of subnets is 2² = 4. Usable hosts per subnet is 2⁶ - 2 = 62.</em></li>
+                <li>What are the two rules for shortening IPv6 addresses? <em>Answer: 1) Drop leading zeros in each 4-digit block. 2) Replace one consecutive run of all-zero blocks with ::.</em></li>
+            </ul>
+
+            <h2>9. Errors &amp; fixes</h2>
+            <ul>
+                <li>Forgot to subtract 2 in the usable hosts formula → Always subtract 2 for Network ID and Broadcast Address: <code>2^h - 2</code>.</li>
+                <li>Confused Class A public (1-126) with Loopback (127) → Remember: Class A stops at 126 because 127.0.0.0/8 is reserved for Loopback.</li>
+            </ul>
+
+            <h2>10. Gaps &amp; next actions</h2>
+            <ul>
+                <li>[ ] Practice subnetting calculations until they become automatic</li>
+                <li>[ ] Run ping and traceroute commands to observe ICMP types in Wireshark</li>
+                <li>[ ] Topic to revisit after next class: IPv6 address formatting practice</li>
+            </ul>
+
+            <h2>11. Sources</h2>
+            <ul>
+                <li>Class 3 course slides (uploaded by instructor)</li>
+                <li>IPv4 Subnetting Cheat Sheet (class handout)</li>
+                <li>EC-Council CEH v12 Course Manual, Module 3</li>
+            </ul>
+
+            <h2>12. Review log</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Recall score</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>2026-12-31</td>
+                    <td>blank-page rebuild: 9/10</td>
+                    <td>Subnetting calculation was smooth; ICMP types need quick review</td>
+                </tr>
+            </table>
+        </article>
+
+        <footer>Note 03 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>

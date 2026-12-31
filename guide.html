@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Guide — CS&EH Study Portfolio</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Guide — How This Portfolio Is Organised</h1>
+
+        <article class="note-content">
+
+            <h2>Overview</h2>
+            <p>This portfolio collects notes, lab records, and writeups from the Master Diploma in Cyber Security &amp; Ethical Hacking at Boston Institute of Analytics (2026). It is designed to be navigated both as a study reference and as a demonstration of practical skills to employers or assessors.</p>
+
+            <h2>Folder structure</h2>
+
+            <h3><code>notes/</code></h3>
+            <p>One HTML file per module or technique. Each note follows a consistent template:</p>
+            <ol>
+                <li><strong>Objective</strong> — what this note covers in one sentence.</li>
+                <li><strong>Theory &amp; mechanism</strong> — how the concept works, in plain language.</li>
+                <li><strong>Lab setup</strong> — attacker, target, and network configuration.</li>
+                <li><strong>Walkthrough</strong> — commands, output, and brief commentary.</li>
+                <li><strong>Reading the output</strong> — what matters in the results.</li>
+                <li><strong>Detection</strong> — how this activity would show up in logs or SIEM.</li>
+                <li><strong>Mitigation</strong> — how to prevent or harden against it.</li>
+                <li><strong>Interview questions</strong> — three questions an interviewer might ask.</li>
+                <li><strong>Errors &amp; fixes</strong> — mistakes encountered and how they were resolved.</li>
+                <li><strong>Gaps &amp; next actions</strong> — what still needs practice.</li>
+            </ol>
+            <p>Notes are named using the convention <code>note-XX-title.html</code> where <code>XX</code> is the zero-padded module number. They link to each other via the hub page.</p>
+
+            <h3><code>labs/</code></h3>
+            <p>Hands-on lab records for real or simulated targets. Each lab record documents:</p>
+            <ul>
+                <li>Target information (IP, OS, purpose).</li>
+                <li>Reconnaissance findings (open ports, services, vulnerabilities).</li>
+                <li>Exploitation steps with commands and screenshots.</li>
+                <li>Post-exploitation activities (privilege escalation, data exfiltration simulation).</li>
+                <li>Cleanup and snapshot restoration notes.</li>
+            </ul>
+            <p>Labs are practical records — less polished than writeups, more raw than notes.</p>
+
+            <h3><code>writeups/</code></h3>
+            <p>Three polished, narrative-style reports that read like real penetration test deliverables. Each writeup contains:</p>
+            <ul>
+                <li><strong>Scope</strong> — what was in and out of bounds.</li>
+                <li><strong>Executive summary</strong> — high-level findings for non-technical readers.</li>
+                <li><strong>Detailed findings</strong> — vulnerability description, proof of concept, severity rating.</li>
+                <li><strong>Remediation</strong> — actionable recommendations for each finding.</li>
+            </ul>
+            <p>Writeups are the most production-ready artifacts in this portfolio and serve as the best examples of work for potential employers.</p>
+
+            <h2>File naming conventions</h2>
+            <table>
+                <tr>
+                    <th>Pattern</th>
+                    <th>Meaning</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>note-XX-title.html</code></td>
+                    <td>Module or technique note</td>
+                    <td><code>note-09-kali-commands-permissions.html</code></td>
+                </tr>
+                <tr>
+                    <td><code>lab-XX-target-name.html</code></td>
+                    <td>Hands-on lab record</td>
+                    <td><code>lab-01-metasploitable2.html</code></td>
+                </tr>
+                <tr>
+                    <td><code>wu-XX-short-description.html</code></td>
+                    <td>Polished writeup</td>
+                    <td><code>wu-01-vulnhub-basic-pentesting.html</code></td>
+                </tr>
+            </table>
+
+            <h2>How to use this portfolio</h2>
+            <ul>
+                <li><strong>As a student:</strong> Use the notes as revision material. The blank-page rebuild scores in the review logs show which topics need more practice.</li>
+                <li><strong>As an interviewer:</strong> Start with the writeups to assess quality, then dive into individual notes to verify depth of understanding.</li>
+                <li><strong>As a reference:</strong> The hub page (linked from the README) provides a complete index of all content, searchable by module number or topic.</li>
+            </ul>
+
+            <h2>Tools and environment</h2>
+            <p>All hands-on work was performed in a contained lab environment:</p>
+            <ul>
+                <li><strong>Attacker:</strong> Kali Linux VM (latest release at time of each module)</li>
+                <li><strong>Targets:</strong> Metasploitable 2/3, VulnHub machines, TryHackMe, HackTheBox</li>
+                <li><strong>Network:</strong> Host-Only or NAT mode — isolated from any production network</li>
+                <li><strong>Snapshots:</strong> Pre-lab snapshots taken before every exercise for quick restoration</li>
+            </ul>
+
+            <h2>Scope and ethics</h2>
+            <p>Every activity documented in this portfolio was conducted within legal and ethical boundaries:</p>
+            <ul>
+                <li>All targets were owned by me or hosted on platforms that explicitly invite penetration testing (TryHackMe, HackTheBox, VulnHub).</li>
+                <li>No client data, real credentials, or internal production hostnames appear anywhere in this portfolio.</li>
+                <li>Sensitive information has been redacted or replaced with placeholder values.</li>
+            </ul>
+
+            <h2>Keeping it updated</h2>
+            <p>This portfolio grows with the course. New modules are added as they are completed, and existing notes are revised during review sessions. The review log at the bottom of each note tracks progress and recall scores from blank-page rebuilds.</p>
+
+        </article>
+
+        <footer>CS&amp;EH Study Portfolio Guide</footer>
+    </div>
+</body>
+
+</html>

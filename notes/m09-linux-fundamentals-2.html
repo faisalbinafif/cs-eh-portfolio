@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NOTE — Module 09: Kali Linux Interface, Commands & Permissions</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Module 09 — Kali Linux Interface, Commands & Permissions</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-12-31</dd>
+            </div>
+            <div>
+                <dt>Module</dt>
+                <dd>09</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>complete</dd>
+            </div>
+            <div>
+                <dt>Time spent</dt>
+                <dd>—</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Objective</h2>
+            <p>Navigate the Kali Linux interface confidently, master essential terminal commands for file manipulation and system administration, understand Linux permission models (chmod/chown), and identify key security tools by category.</p>
+
+            <h2>2. Theory &amp; mechanism</h2>
+
+            <h3>2.1. Kali Linux Overview &amp; Interface</h3>
+
+            <p><strong>What Kali Is:</strong> Debian-based OS (formerly BackTrack Linux) built specifically for penetration testing, forensics, and security auditing with 600+ pre-installed tools.</p>
+
+            <p><strong>Standout Features:</strong></p>
+            <ul>
+                <li><strong>Live Boot &amp; Forensics Mode:</strong> Boot from USB without touching the host's hard drive (Forensics mode disables auto-mounting so zero evidence is altered).</li>
+                <li><strong>Wide Wireless Support:</strong> Supports monitor mode and packet injection for Wi-Fi auditing.</li>
+            </ul>
+
+            <p><strong>Terminal Prompt Clue:</strong></p>
+            <ul>
+                <li><code>kali@kali:~$</code> → The <code>$</code> symbol means you are logged in as a <strong>normal user</strong>.</li>
+                <li><code>root@kali:~#</code> → The <code>#</code> symbol means you have <strong>root (superuser)</strong> privileges.</li>
+            </ul>
+
+            <h3>2.2. Essential Linux Terminal Commands</h3>
+
+            <p><strong>Navigation &amp; Viewing:</strong></p>
+            <ul>
+                <li><code>pwd</code>: Print current folder.</li>
+                <li><code>ls -la</code>: List all files including hidden .files with permissions.</li>
+                <li><code>cd &lt;dir&gt;</code>: Change directory.</li>
+                <li><code>cd ..</code>: Move up one folder.</li>
+                <li><code>clear</code>: Wipe terminal screen.</li>
+            </ul>
+
+            <p><strong>File &amp; Folder Manipulation:</strong></p>
+            <ul>
+                <li><code>touch file.txt</code>: Create empty file.</li>
+                <li><code>mkdir folder</code>: Create directory.</li>
+                <li><code>cp src dest</code>: Copy file (note: <code>mv</code> moves/renames).</li>
+                <li><code>rm file</code>: Delete file.</li>
+                <li><code>rmdir</code>: Delete empty directory.</li>
+                <li><code>cat file.txt</code>: Print file contents.</li>
+            </ul>
+
+            <h3>2.2.1. Exam &amp; Lab Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>sudo (Superuser Do):</strong> Runs a single command with root privileges without permanently switching to the root account (e.g., <code>sudo apt update</code>).</li>
+                <li><strong>grep &amp; Pipes (|):</strong> The <code>|</code> operator sends output from one command into another, and <code>grep</code> filters text—essential when searching huge Nmap scans or log files (e.g., <code>cat /etc/passwd | grep bash</code>).</li>
+                <li><strong>chown (Change Ownership):</strong> While <code>chmod</code> changes permissions, <code>chown user:group file</code> changes who owns the file.</li>
+            </ul>
+
+            <h3>2.3. Linux File Permissions (chmod — Symbolic &amp; Numeric)</h3>
+
+            <p>Every file has a 10-character permission string (e.g., <code>-rwxr-xr--</code>):</p>
+            <ul>
+                <li><strong>1st Character (File Type):</strong> <code>-</code> = regular file, <code>d</code> = directory, <code>l</code> = symbolic link.</li>
+                <li><strong>Next 9 Characters (3 Groups of 3):</strong> Owner (u) | Group (g) | Others (o).</li>
+                <li><strong>Numeric Values (Memorize 4-2-1):</strong>
+                    <ul>
+                        <li><strong>Read (r) = 4:</strong> View file / list folder.</li>
+                        <li><strong>Write (w) = 2:</strong> Edit file / create or delete inside folder.</li>
+                        <li><strong>Execute (x) = 1:</strong> Run script / cd into folder.</li>
+                        <li><strong>None (-) = 0</strong></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <p><strong>Common chmod Examples:</strong></p>
+            <ul>
+                <li><code>chmod 755 script.sh</code> → <code>-rwxr-xr-x</code> (Owner full control; everyone else can read &amp; run).</li>
+                <li><code>chmod 740 backup.sh</code> → <code>-rwxr-----</code> (Owner full; Group read-only; Others blocked).</li>
+                <li><code>chmod +x exploit.py</code> → Quickly makes a downloaded script executable.</li>
+            </ul>
+
+            <h3>2.3.1. Exam &amp; Pentest Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>SUID Bit (4000 / -rwsr-xr-x):</strong> One of the biggest Linux privilege escalation topics in CS&amp;EH! When a binary has the SUID (s) bit set and is owned by root, any normal user who runs it executes that program with root privileges (e.g., <code>/usr/bin/passwd</code>).</li>
+            </ul>
+
+            <h3>2.4. Kali Linux Tool Categories (Top Tools to Memorize)</h3>
+
+            <p>Memorize the top 2–3 industry-standard tools in each category:</p>
+            <ol>
+                <li><strong>Information Gathering:</strong> Nmap (port/service scanner), Maltego (OSINT link analysis).</li>
+                <li><strong>Vulnerability Analysis:</strong> Nikto (web server vulnerability scanner).</li>
+                <li><strong>Web Application Analysis:</strong> Burp Suite (intercepting web proxy), SQLmap (automated SQL injection), WPScan (WordPress scanner).</li>
+                <li><strong>Password Attacks:</strong> Hydra / Medusa (online brute-force), John the Ripper / Hashcat (offline hash cracking).</li>
+                <li><strong>Wireless Attacks:</strong> Aircrack-ng (Wi-Fi WEP/WPA cracking suite), Kismet.</li>
+                <li><strong>Exploitation &amp; Post-Exploitation:</strong> Metasploit Framework (msfconsole), Searchsploit (offline Exploit-DB search).</li>
+                <li><strong>Sniffing &amp; Spoofing:</strong> Wireshark (packet capture), Bettercap / Ettercap (ARP spoofing / MitM).</li>
+                <li><strong>Forensics &amp; Social Engineering:</strong> Autopsy (disk forensics), Binwalk (firmware/embedded file extraction), SET (Social Engineering Toolkit).</li>
+            </ol>
+
+            <h2>3. Lab setup</h2>
+            <ul>
+                <li>Attacker: Kali Linux VM</li>
+                <li>Target: Metasploitable 2</li>
+                <li>Network mode: Host-Only or NAT Network</li>
+            </ul>
+
+            <h2>4. Walkthrough</h2>
+            <p>Not applicable for this theoretical module. Hands-on walkthroughs will follow in subsequent labs, including permission changes and tool usage.</p>
+
+            <h2>5. Reading the output</h2>
+            <p>Not applicable for this theoretical module.</p>
+
+            <figure>
+                <img src="../assets/img/note-09-01.png" alt="Linux Permissions Example">
+                <figcaption>Fig 1 — Breakdown of the -rwxr-xr-x permission string</figcaption>
+            </figure>
+
+            <h2>6. Detection</h2>
+            <p>Not applicable for this theoretical module. Detection mechanisms will be covered in the Security Testing lab module.</p>
+
+            <h2>7. Mitigation</h2>
+            <p>Not applicable for this theoretical module. Mitigation strategies will be covered in the Security Testing lab module.</p>
+
+            <h2>8. Questions I could now answer in an interview</h2>
+            <ul>
+                <li>What is the difference between <code>cp</code> and <code>mv</code>? <em>Answer: <code>cp</code> copies files/directories, while <code>mv</code> moves or renames them.</em></li>
+                <li>What does the <code>|</code> operator do in Linux? <em>Answer: It is a pipe that takes the output of the command on the left and feeds it as input to the command on the right (e.g., <code>cat file.txt | grep keyword</code>).</em></li>
+                <li>Explain the SUID bit. <em>Answer: The SUID (Set User ID) bit allows a user to run an executable with the permissions of the file's owner (usually root). It is a common privilege escalation vector if misconfigured.</em></li>
+                <li>What tool would you use for automated SQL injection? <em>Answer: SQLmap.</em></li>
+                <li>What is the difference between the $ and # prompts in Kali? <em>Answer: $ indicates a normal user, while # indicates root (superuser) privileges.</em></li>
+            </ul>
+
+            <h2>9. Errors &amp; fixes</h2>
+            <ul>
+                <li>Confused <code>cp</code> and <code>mv</code> → <code>cp</code> is copy, <code>mv</code> is move/rename.</li>
+                <li>Forgot <code>sudo</code> when running system commands → Remember to use <code>sudo</code> for commands requiring root privileges.</li>
+            </ul>
+
+            <h2>10. Gaps &amp; next actions</h2>
+            <ul>
+                <li>[ ] Practice finding SUID binaries using <code>find / -perm -4000 2&gt;/dev/null</code></li>
+                <li>[ ] Use <code>grep</code> and pipes to filter logs and scan results</li>
+                <li>[ ] Topic to revisit after next class: Metasploit Framework basic usage</li>
+            </ul>
+
+            <h2>11. Sources</h2>
+            <ul>
+                <li>Class 9 course slides (uploaded by instructor)</li>
+                <li>Kali Linux Documentation: docs.kali.org</li>
+                <li>EC-Council CEH v12 Course Manual, Module 9</li>
+            </ul>
+
+            <h2>12. Review log</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Recall score</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>2026-12-31</td>
+                    <td>blank-page rebuild: 9/10</td>
+                    <td>Permissions and commands were clear; need to memorize tool categories</td>
+                </tr>
+            </table>
+        </article>
+
+        <footer>Note 09 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>

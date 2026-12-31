@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NOTE — Module 05: Firewalls, IDS/IPS & Packet Analysis</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Module 05 — Firewalls, IDS/IPS & Packet Analysis</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-12-31</dd>
+            </div>
+            <div>
+                <dt>Module</dt>
+                <dd>05</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>complete</dd>
+            </div>
+            <div>
+                <dt>Time spent</dt>
+                <dd>—</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Objective</h2>
+            <p>Understand the evolution and deployment of firewalls, differentiate between detection and prevention systems (IDS/IPS), and master the fundamentals of network packet analysis using Wireshark.</p>
+
+            <h2>2. Theory &amp; mechanism</h2>
+
+            <h3>2.1. Firewalls (Types, Placement &amp; Monitoring)</h3>
+
+            <p><strong>What a Firewall Does:</strong> Acts as a security barrier between a trusted internal network and untrusted external networks (like the Internet), allowing or blocking traffic based on security rules.</p>
+
+            <p><strong>5 Firewall Types (From Basic to Smart):</strong></p>
+            <ol>
+                <li><strong>Packet Filtering (Stateless):</strong> Checks each packet individually based only on IP, port, and protocol—does not remember past packets.</li>
+                <li><strong>Stateful Inspection:</strong> Tracks active connection states (e.g., whether a TCP handshake was actually initiated internally) before allowing return traffic.</li>
+                <li><strong>Proxy Firewall:</strong> Acts as a middleman between client and server, hiding internal IPs and inspecting full requests.</li>
+                <li><strong>WAF (Web Application Firewall):</strong> Protects web apps at Layer 7 against SQL Injection (SQLi) and Cross-Site Scripting (XSS).</li>
+                <li><strong>NGFW (Next-Generation Firewall):</strong> Combines stateful inspection + IPS + Deep Packet Inspection (DPI) + application awareness.</li>
+            </ol>
+
+            <p><strong>Network-Based vs. Host-Based:</strong></p>
+            <ul>
+                <li><strong>Network-Based:</strong> Sits at the network perimeter to protect the entire LAN.</li>
+                <li><strong>Host-Based:</strong> Installed on individual computers/servers (like Windows Defender Firewall) to stop lateral movement inside the trusted network.</li>
+            </ul>
+
+            <h3>2.1.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Implicit Deny Rule:</strong> Every firewall ends its rule list with a hidden "Deny All" rule—if traffic doesn't match an explicit Allow rule above it, it gets dropped automatically.</li>
+                <li><strong>Stateless vs. Stateful Trap:</strong> Stateless firewalls can be tricked by spoofed ACK packets. Stateful firewalls block unsolicited ACK packets because there is no matching session in their state table.</li>
+            </ul>
+
+            <h3>2.2. IDS vs. IPS (Detection vs. Prevention)</h3>
+
+            <p><strong>Core Difference (Passive vs. Active):</strong></p>
+            <ul>
+                <li><strong>IDS (Intrusion Detection System):</strong> Detects and alerts only (sits out-of-band via a network TAP or SPAN port; like a burglar alarm).</li>
+                <li><strong>IPS (Intrusion Prevention System):</strong> Detects and actively blocks/drops malicious traffic in real time (sits in-line with traffic; like a locked security gate).</li>
+            </ul>
+
+            <p><strong>2 Detection Methods:</strong></p>
+            <ul>
+                <li><strong>Signature-Based:</strong> Matches traffic against a database of known attack patterns (fast and accurate, cannot catch brand-new Zero-Day attacks).</li>
+                <li><strong>Anomaly-Based:</strong> Learns a baseline of "normal" behavior and alerts on unusual deviations (can catch Zero-Days, but produces more false positives).</li>
+            </ul>
+
+            <p><strong>Placement Types:</strong></p>
+            <ul>
+                <li><strong>NIDS / NIPS (Network-Based):</strong> Monitors traffic across the whole network segment (cannot see inside encrypted traffic or local host files).</li>
+                <li><strong>HIDS / HIPS (Host-Based):</strong> Installed on a single endpoint to watch file integrity, system logs, and running processes.</li>
+            </ul>
+
+            <p><strong>Open-Source Tools to Memorize:</strong></p>
+            <ul>
+                <li>Network-based: Snort, Suricata, Zeek</li>
+                <li>Host-based: OSSEC</li>
+                <li>All-in-one distro: Security Onion</li>
+            </ul>
+
+            <h3>2.2.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>False Positive vs. False Negative:</strong>
+                    <ul>
+                        <li><strong>False Positive:</strong> A false alarm (normal traffic flagged as an attack).</li>
+                        <li><strong>False Negative:</strong> A missed attack (real attack slips through undetected—much more dangerous!).</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>2.3. Network Packet Analysis &amp; Wireshark</h3>
+
+            <p><strong>3 Steps of Packet Analysis:</strong></p>
+            <ol>
+                <li><strong>Collect:</strong> Capture raw binary frames from an interface using Npcap/libpcap.</li>
+                <li><strong>Convert:</strong> Decode binary into readable headers.</li>
+                <li><strong>Analyze:</strong> Filter and inspect protocols.</li>
+            </ol>
+
+            <p><strong>Wireshark's 3-Pane Interface (Shown on Your Slide):</strong></p>
+            <ol>
+                <li><strong>Top Pane (Packet List):</strong> Summary of every captured packet (No., Time, Source, Destination, Protocol, Info).</li>
+                <li><strong>Middle Pane (Packet Details):</strong> Expandable OSI layer breakdown (Frame → Ethernet II → IPv4 → TCP/UDP → Payload).</li>
+                <li><strong>Bottom Pane (Packet Bytes):</strong> Raw hexadecimal and ASCII dump of the packet.</li>
+            </ol>
+
+            <p><strong>Pentesting &amp; Security Uses:</strong> Reconnaissance (discovering live hosts/ports via ARP, DNS, TCP), spotting unencrypted credentials, and detecting DoS floods.</p>
+
+            <h3>2.3.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Capture Filters vs. Display Filters:</strong>
+                    <ul>
+                        <li><strong>Capture Filters:</strong> BPF syntax (e.g., <code>port 80</code> or <code>host 192.168.1.1</code>) restrict what gets recorded <em>before</em> capture starts.</li>
+                        <li><strong>Display Filters:</strong> (e.g., <code>tcp.flags.syn == 1</code>, <code>http.request</code>, or <code>icmp</code>) hide clutter <em>after</em> capture without deleting packets.</li>
+                    </ul>
+                </li>
+                <li><strong>Promiscuous Mode:</strong> Allows your network card (NIC) to capture all traffic on the local segment, not just frames addressed to your own MAC address.</li>
+            </ul>
+
+            <h2>3. Lab setup</h2>
+            <ul>
+                <li>Attacker: Kali VM, snapshot <code>pre-lab</code></li>
+                <li>Target: Metasploitable 2, IP to be assigned in lab session</li>
+                <li>Network mode: Host-only</li>
+            </ul>
+
+            <h2>4. Walkthrough</h2>
+            <p>Not applicable for this theoretical module. Hands-on walkthroughs will follow in subsequent labs, including Wireshark capture exercises and firewall rule configuration.</p>
+
+            <h2>5. Reading the output</h2>
+            <p>Not applicable for this theoretical module.</p>
+
+            <figure>
+                <img src="../assets/img/note-05-01.png" alt="Wireshark Interface">
+                <figcaption>Fig 1 — Wireshark's 3-pane interface showing Packet List, Details, and Bytes</figcaption>
+            </figure>
+
+            <h2>6. Detection</h2>
+            <p>Not applicable for this theoretical module. Detection mechanisms will be covered in the Security Testing lab module.</p>
+
+            <h2>7. Mitigation</h2>
+            <p>Not applicable for this theoretical module. Mitigation strategies will be covered in the Security Testing lab module.</p>
+
+            <h2>8. Questions I could now answer in an interview</h2>
+            <ul>
+                <li>What is the difference between a Stateful and Stateless firewall? <em>Answer: A Stateless firewall checks each packet in isolation based on IP/port/protocol. A Stateful firewall tracks the state of active connections (like TCP handshakes) and allows return traffic only if it matches an established session.</em></li>
+                <li>What is the Implicit Deny rule? <em>Answer: It is a default rule at the end of every firewall's rule list that denies all traffic not explicitly allowed by a rule above it. This ensures only permitted traffic passes.</em></li>
+                <li>What is the difference between IDS and IPS? <em>Answer: IDS (Intrusion Detection System) is passive—it detects and alerts but does not block traffic. IPS (Intrusion Prevention System) is active—it detects and actively blocks or drops malicious traffic in real-time.</em></li>
+                <li>What is the difference between a False Positive and a False Negative? <em>Answer: A False Positive is a false alarm (normal traffic flagged as an attack). A False Negative is a missed attack (malicious traffic that goes undetected), which is more dangerous.</em></li>
+                <li>What is Promiscuous Mode in Wireshark? <em>Answer: It allows the network interface card (NIC) to capture all traffic on the local segment, not just frames addressed to its own MAC address.</em></li>
+            </ul>
+
+            <h2>9. Errors &amp; fixes</h2>
+            <ul>
+                <li>Confused Capture and Display filters → Capture filters reduce data volume before saving; Display filters just hide data after saving → Remember: "Capture is what you save, Display is what you see."</li>
+                <li>Mixed up IDS and IPS placement → IDS is out-of-band (looks at a copy of traffic); IPS is in-line (sits in the path of traffic) → Remember: "IDS is an observer, IPS is a gatekeeper."</li>
+            </ul>
+
+            <h2>10. Gaps &amp; next actions</h2>
+            <ul>
+                <li>[ ] Practice setting up capture vs. display filters in Wireshark</li>
+                <li>[ ] Analyze a pcap file to identify a SQL injection attempt or unencrypted login</li>
+                <li>[ ] Topic to revisit after next class: Deep Packet Inspection (DPI) mechanics in NGFWs</li>
+            </ul>
+
+            <h2>11. Sources</h2>
+            <ul>
+                <li>Class 5 course slides (uploaded by instructor)</li>
+                <li>Wireshark Official Documentation: wireshark.org/docs</li>
+                <li>Snort Manual: snort.org</li>
+                <li>EC-Council CEH v12 Course Manual, Module 5</li>
+            </ul>
+
+            <h2>12. Review log</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Recall score</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>2026-12-31</td>
+                    <td>blank-page rebuild: 9/10</td>
+                    <td>Strong grasp of firewall types and IDS/IPS distinctions; Wireshark filters need hands-on practice</td>
+                </tr>
+            </table>
+        </article>
+
+        <footer>Note 05 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>

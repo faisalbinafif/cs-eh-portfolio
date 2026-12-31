@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>LAB — Nmap Scan Lab</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Lab 01 — Nmap Scan Lab</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-00-00</dd>
+            </div>
+            <div>
+                <dt>Platform</dt>
+                <dd>Local VM</dd>
+            </div>
+            <div>
+                <dt>Target</dt>
+                <dd>192.168.1.100</dd>
+            </div>
+            <div>
+                <dt>Outcome</dt>
+                <dd>Full Recon</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Goal</h2>
+            <p>Perform a comprehensive port scan and service version detection on the target machine.</p>
+
+            <h2>2. Environment</h2>
+            <ul>
+                <li>Snapshots before start: <code>clean</code></li>
+                <li>Tools: Nmap 7.94</li>
+            </ul>
+
+            <h2>3. Recon</h2>
+            <pre><code>$ nmap -sCV -p- 192.168.1.100</code></pre>
+            <p>Scanned all 65,535 ports and identified running services.</p>
+
+            <h2>4. Exploitation</h2>
+            <p>Based on the open ports, targeted specific services for vulnerabilities.</p>
+
+            <h2>5. Post-exploitation</h2>
+            <p>Enumerated user permissions and attempted privilege escalation.</p>
+
+            <h2>6. Errors &amp; fixes</h2>
+            <ul>
+                <li>Firewall blocking ICMP → used TCP SYN scan instead.</li>
+            </ul>
+
+            <h2>7. What I'd do differently</h2>
+            <p>Run the script scan first to save time on the initial enumeration.</p>
+        </article>
+
+        <footer>Lab 01 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>

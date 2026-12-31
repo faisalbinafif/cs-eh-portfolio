@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NOTE — Module 06: Windows Architecture, NTFS, & Active Directory</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Module 06 — Windows Architecture, NTFS, & Active Directory</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-12-31</dd>
+            </div>
+            <div>
+                <dt>Module</dt>
+                <dd>06</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>complete</dd>
+            </div>
+            <div>
+                <dt>Time spent</dt>
+                <dd>—</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Objective</h2>
+            <p>Understand the internal structure of Windows OS, including its execution layers, file system (NTFS), memory management, and the critical role of Active Directory and LDAP in enterprise environments.</p>
+
+            <h2>2. Theory &amp; mechanism</h2>
+
+            <h3>2.1. Windows Architecture &amp; NTFS File System</h3>
+
+            <p><strong>2 Execution Layers:</strong></p>
+            <ul>
+                <li><strong>User Mode:</strong> Where normal apps run (Chrome, Word, PowerShell). Apps cannot touch hardware directly—they must ask the OS through the Windows API (Kernel32.dll, ntdll.dll). If a User Mode app crashes, Windows stays alive.</li>
+                <li><strong>Kernel Mode:</strong> Unrestricted access to CPU, RAM, and hardware via the HAL (Hardware Abstraction Layer) and device drivers. If Kernel Mode crashes, you get a BSOD (Blue Screen of Death).</li>
+            </ul>
+
+            <p><strong>NTFS (New Technology File System):</strong> Standard Windows file system supporting ACLs (permissions), EFS (encryption), compression, and journaling.</p>
+
+            <p><strong>Critical Folders:</strong></p>
+            <ul>
+                <li><code>C:\Windows\System32</code>: Core OS DLLs, drivers, executables.</li>
+                <li><code>C:\Program Files</code>: 64-bit apps.</li>
+                <li><code>C:\Program Files (x86)</code>: 32-bit apps.</li>
+            </ul>
+
+            <h3>2.1.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>NTFS Permission Precedence Rule:</strong> Explicit Deny always overrides Allow (except when a file owner resets permissions). Also, when combining NTFS permissions and Share permissions over a network, the most restrictive permission wins.</li>
+                <li><strong>SYSWOW64 Trap:</strong> On 64-bit Windows, System32 holds 64-bit DLLs, while SysWOW64 holds 32-bit DLLs (even though the numbers look reversed!).</li>
+            </ul>
+
+            <h3>2.2. Memory, Processes &amp; SAM Password Hashing</h3>
+
+            <p><strong>Physical vs. Virtual Memory:</strong></p>
+            <ul>
+                <li><strong>Physical Memory:</strong> Actual RAM sticks (resmon shows usage).</li>
+                <li><strong>Virtual Memory:</strong> Uses hard drive space (C:\pagefile.sys) when RAM fills up.</li>
+            </ul>
+
+            <p><strong>Process vs. Thread:</strong></p>
+            <ul>
+                <li><strong>Process:</strong> A running program (chrome.exe) with its own PID (Process ID), memory space, and security token.</li>
+                <li><strong>Thread:</strong> A lightweight execution unit inside a process sharing its memory.</li>
+            </ul>
+
+            <p><strong>SAM (Security Account Manager):</strong> Database stored at <code>C:\Windows\System32\config\SAM</code> (locked while Windows is running) holding local user password hashes.</p>
+
+            <p><strong>LM Hash vs. NTLM Hash:</strong></p>
+            <ul>
+                <li><strong>LM Hash (Legacy):</strong> Case-insensitive, max 14 chars, splits password into two 7-character chunks hashed separately with DES—extremely easy to crack (disabled by default since Windows Vista).</li>
+                <li><strong>NTLM Hash (Modern):</strong> Case-sensitive, no 14-char limit, converts password to UTF-16LE and hashes with MD4. Still vulnerable to Pass-the-Hash (PtH) and NTLM Relay attacks because attackers can authenticate using the hash directly without knowing the plaintext password.</li>
+            </ul>
+
+            <h3>2.2.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>The SYSTEM File:</strong> You cannot decrypt hashes from the SAM file alone—Windows encrypts the SAM database using a bootkey stored inside the SYSTEM file (<code>C:\Windows\System32\config\SYSTEM</code>). Tools like secretsdump need both SAM and SYSTEM!</li>
+            </ul>
+
+            <h3>2.3. Windows Registry &amp; Essential CMD Commands</h3>
+
+            <p><strong>Windows Registry (regedit):</strong> Hierarchical database storing OS, hardware, and app settings.</p>
+
+            <p><strong>5 Root Hives (Memorize the Acronyms):</strong></p>
+            <ol>
+                <li><strong>HKLM (HKEY_LOCAL_MACHINE):</strong> Hardware, drivers, security, and software settings for the entire PC.</li>
+                <li><strong>HKCU (HKEY_CURRENT_USER):</strong> Settings for whichever user is currently logged in.</li>
+                <li><strong>HKU (HKEY_USERS):</strong> Profiles for all user accounts on the system.</li>
+                <li><strong>HKCR (HKEY_CLASSES_ROOT):</strong> File extensions (.txt, .exe) and which apps open them.</li>
+                <li><strong>HKCC (HKEY_CURRENT_CONFIG):</strong> Current hardware profile used at boot.</li>
+            </ol>
+
+            <p><strong>Must-Know CMD Recon Commands:</strong></p>
+            <ul>
+                <li><code>systeminfo</code>: OS/patch details</li>
+                <li><code>ipconfig</code>: IP config</li>
+                <li><code>netstat</code>: Open ports/connections</li>
+                <li><code>driverquery</code>: Installed drivers</li>
+                <li><code>net user</code>: Local accounts</li>
+                <li><code>net localgroup</code>: Local groups (e.g., Administrators)</li>
+                <li><code>netsh wlan show profile</code>: Saved Wi-Fi profiles</li>
+            </ul>
+
+            <h3>2.3.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Registry Persistence (Pentesting Classic):</strong> Attackers place malicious executables in <code>HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run</code> or <code>HKEY_CURRENT_USER\...\Run</code> so malware auto-starts on boot.</li>
+                <li><strong>whoami /priv:</strong> One of the first commands an ethical hacker runs to check user privileges (e.g., SeImpersonatePrivilege for privilege escalation).</li>
+            </ul>
+
+            <h3>2.4. Active Directory (AD) &amp; LDAP</h3>
+
+            <p><strong>Active Directory (AD DS):</strong> Microsoft's centralized directory service for managing users, groups, computers, printers, and Group Policies (GPOs) across a corporate network, enabling Single Sign-On (SSO).</p>
+
+            <p><strong>LDAP (Lightweight Directory Access Protocol):</strong> The protocol used to query and authenticate against a directory tree using a Bind Request and Distinguished Names (DN) (e.g., <code>cn=John Doe, ou=Engineering, dc=company, dc=com</code>).</p>
+            <ul>
+                <li><strong>LDAP Port:</strong> 389 (unencrypted)</li>
+                <li><strong>LDAPS Port:</strong> 636 (encrypted with SSL/TLS)</li>
+            </ul>
+
+            <h3>2.4.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Domain Controller (DC) &amp; Kerberos:</strong> The server running AD DS is called a Domain Controller. While LDAP handles directory queries, <strong>Kerberos (Port 88)</strong> is the default authentication protocol used for Active Directory logins.</li>
+            </ul>
+
+            <h2>3. Lab setup</h2>
+            <ul>
+                <li>Attacker: Kali VM, snapshot <code>pre-lab</code></li>
+                <li>Target: Windows 10/11 VM or Metasploitable 3, IP to be assigned</li>
+                <li>Network mode: Host-only or NAT Network</li>
+            </ul>
+
+            <h2>4. Walkthrough</h2>
+            <p>Not applicable for this theoretical module. Hands-on walkthroughs will follow in subsequent labs, including NTFS permission abuse and Active Directory enumeration.</p>
+
+            <h2>5. Reading the output</h2>
+            <p>Not applicable for this theoretical module.</p>
+
+            <figure>
+                <img src="../assets/img/note-06-01.png" alt="Windows Architecture Layers">
+                <figcaption>Fig 1 — Windows User Mode vs. Kernel Mode architecture</figcaption>
+            </figure>
+
+            <h2>6. Detection</h2>
+            <p>Not applicable for this theoretical module. Detection mechanisms will be covered in the Security Testing lab module.</p>
+
+            <h2>7. Mitigation</h2>
+            <p>Not applicable for this theoretical module. Mitigation strategies will be covered in the Security Testing lab module.</p>
+
+            <h2>8. Questions I could now answer in an interview</h2>
+            <ul>
+                <li>What is the difference between User Mode and Kernel Mode? <em>Answer: User Mode runs applications with restricted access to hardware, requiring API calls to the OS. Kernel Mode has unrestricted access to CPU and RAM. A crash in User Mode affects only the app; a crash in Kernel Mode causes a BSOD.</em></li>
+                <li>Explain the difference between LM and NTLM hashes. <em>Answer: LM is legacy, case-insensitive, limited to 14 chars, and easily cracked. NTLM is modern, case-sensitive, uses UTF-16LE and MD4, and is more secure but still vulnerable to Pass-the-Hash attacks.</em></li>
+                <li>Why do you need both the SAM and SYSTEM files to crack local Windows passwords? <em>Answer: The SAM file contains the password hashes, but they are encrypted using a bootkey stored in the SYSTEM file. Tools like secretsdump require both to decrypt the hashes.</em></li>
+                <li>What is the most restrictive permission rule when combining NTFS and Share permissions? <em>Answer: When accessing a file over the network, the most restrictive permission between the NTFS permission and the Share permission applies.</em></li>
+                <li>How does Registry Persistence work? <em>Answer: Attackers add a registry key in HKLM or HKCU under "CurrentVersion\Run" pointing to a malicious executable, ensuring it runs every time the system boots.</em></li>
+            </ul>
+
+            <h2>9. Errors &amp; fixes</h2>
+            <ul>
+                <li>Confused System32 and SysWOW64 → System32 = 64-bit DLLs on 64-bit Windows; SysWOW64 = 32-bit DLLs. The name is historical.</li>
+                <li>Mixed up LDAP and Kerberos ports → LDAP (389/636) is for directory queries; Kerberos (88) is for authentication.</li>
+            </ul>
+
+            <h2>10. Gaps &amp; next actions</h2>
+            <ul>
+                <li>[ ] Practice using CMD recon commands on a Windows VM</li>
+                <li>[ ] Explore the Registry Editor to identify persistence locations</li>
+                <li>[ ] Topic to revisit after next class: Kerberos authentication flow and ticket granting</li>
+            </ul>
+
+            <h2>11. Sources</h2>
+            <ul>
+                <li>Class 6 course slides (uploaded by instructor)</li>
+                <li>Microsoft Docs: Windows Internals</li>
+                <li>EC-Council CEH v12 Course Manual, Module 6</li>
+            </ul>
+
+            <h2>12. Review log</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Recall score</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>2026-12-31</td>
+                    <td>blank-page rebuild: 8/10</td>
+                    <td>SAM/System relationship was tricky; otherwise solid on Windows internals</td>
+                </tr>
+            </table>
+        </article>
+
+        <footer>Note 06 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NOTE — Module 02: The Modern Internet, Standards &amp; Network Models</title>
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- Back to Home Link -->
+        <nav class="top-nav">
+            <a href="../index.html" class="back-link">← Back to Home</a>
+        </nav>
+
+        <h1>Module 02 — The Modern Internet, Standards &amp; Network Models</h1>
+
+        <!-- Meta Data -->
+        <div class="meta">
+            <div>
+                <dt>Date</dt>
+                <dd>2026-12-31</dd>
+            </div>
+            <div>
+                <dt>Module</dt>
+                <dd>02</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>complete</dd>
+            </div>
+            <div>
+                <dt>Time spent</dt>
+                <dd>—</dd>
+            </div>
+        </div>
+
+        <article class="note-content">
+            <h2>1. Objective</h2>
+            <p>Explain how the Internet is structured, who manages its resources, how data travels from a URL request to a rendered page, and how the OSI/TCP-IP models and transport protocols govern this process.</p>
+
+            <h2>2. Theory &amp; mechanism</h2>
+
+            <h3>2.1. The Modern Internet: Layers &amp; Standards</h3>
+
+            <p><strong>3 Layers of the Web:</strong></p>
+            <ul>
+                <li><strong>Surface Web (5–10%):</strong> Indexed by search engines like Google; accessible via normal browsers.</li>
+                <li><strong>Deep Web (~90%):</strong> Not indexed by search engines; requires login/authentication (banking portals, cloud storage, email, corporate databases).</li>
+                <li><strong>Dark Web:</strong> A small, intentionally hidden subset of the Deep Web requiring special software like Tor (The Onion Router) and <code>.onion</code> domains, routing traffic through multiple encrypted relays for anonymity.</li>
+            </ul>
+
+            <h3>2.1.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Deep Web vs. Dark Web Trap:</strong> The Deep Web is <em>not</em> illegal—it includes your private Gmail inbox and bank statements. Only the Dark Web uses onion routing to hide server locations.</li>
+                <li><strong>ASN (Autonomous System Number):</strong> A unique ID given to a large network (like an ISP) so it can exchange routing tables on the Internet using BGP. RIRs assign ASNs.</li>
+            </ul>
+
+            <p><strong>4 Key Standards Organizations:</strong></p>
+            <ul>
+                <li><strong>IETF:</strong> Develops Internet protocols and publishes RFCs (Request for Comments).</li>
+                <li><strong>ICANN:</strong> Manages domain names (DNS) and global IP address allocations.</li>
+                <li><strong>IEEE:</strong> Hardware/LAN standards like Ethernet (802.3) and Wi-Fi (802.11).</li>
+                <li><strong>ISO:</strong> Created the 7-layer OSI Reference Model.</li>
+            </ul>
+
+            <p><strong>IP Allocation Hierarchy &amp; 5 RIRs:</strong></p>
+            <ul>
+                <li><strong>Hierarchy:</strong> IANA (top) → 5 Regional Internet Registries (RIRs) → ISPs / Enterprises → End Users.</li>
+                <li><strong>5 RIRs:</strong>
+                    <ul>
+                        <li><strong>ARIN:</strong> North America</li>
+                        <li><strong>RIPE NCC:</strong> Europe, Middle East, Central Asia</li>
+                        <li><strong>APNIC:</strong> Asia-Pacific</li>
+                        <li><strong>LACNIC:</strong> Latin America &amp; Caribbean</li>
+                        <li><strong>AFRINIC:</strong> Africa</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>2.2. How the Internet Operates (Typing a URL)</h3>
+
+            <p>When you type <code>https://example.com</code> into a browser, 6 steps happen in order:</p>
+            <ol>
+                <li><strong>DNS Resolution:</strong> Translates domain name → IP address (e.g., 93.184.216.34).</li>
+                <li><strong>TCP 3-Way Handshake:</strong> Establishes a reliable connection (SYN → SYN-ACK → ACK).</li>
+                <li><strong>HTTP/HTTPS Request:</strong> Browser asks the web server for the page.</li>
+                <li><strong>Routing:</strong> Routers forward packets across the best path using routing tables.</li>
+                <li><strong>Server Response:</strong> Web server sends back HTML/CSS/images.</li>
+                <li><strong>Rendering:</strong> Browser draws the webpage on your screen.</li>
+            </ol>
+
+            <h3>2.3. OSI Model, TCP/IP Model &amp; IPv4 Header</h3>
+
+            <p><strong>OSI Model (7 Layers) — Bottom to Top:</strong></p>
+            <ol>
+                <li><strong>Physical:</strong> Bits, cables, Wi-Fi signals (0s and 1s).</li>
+                <li><strong>Data Link:</strong> Frames, MAC addresses, local switching, error detection.</li>
+                <li><strong>Network:</strong> Packets, IP addresses, routing (IPv4, IPv6).</li>
+                <li><strong>Transport:</strong> Segments, port numbers, reliability (TCP, UDP, SCTP).</li>
+                <li><strong>Session:</strong> Starts, manages, and terminates sessions.</li>
+                <li><strong>Presentation:</strong> Data formatting, compression, and SSL/TLS encryption.</li>
+                <li><strong>Application:</strong> User-facing protocols (HTTP, DNS, SMTP, FTP).</li>
+            </ol>
+            <p><em>Memory Hook (Layer 1 → 7): Please Do Not Throw Sausage Pizza Away.</em></p>
+
+            <p><strong>TCP/IP Model (4 Layers):</strong></p>
+            <ul>
+                <li><strong>Network Access:</strong> Combines OSI Layers 1 &amp; 2.</li>
+                <li><strong>Internet:</strong> Combines OSI Layer 3.</li>
+                <li><strong>Transport:</strong> Combines OSI Layer 4.</li>
+                <li><strong>Application:</strong> Combines OSI Layers 5, 6 &amp; 7.</li>
+            </ul>
+
+            <p><strong>IPv4 Header (13 Fields, 20–60 Bytes):</strong></p>
+            <ul>
+                <li><strong>Version:</strong> Indicates IPv4.</li>
+                <li><strong>TTL (Time to Live):</strong> Prevents infinite loops; decremented by each router.</li>
+                <li><strong>Protocol:</strong> Tells whether payload is TCP (6), UDP (17), or ICMP (1).</li>
+                <li><strong>Source IP / Destination IP:</strong> Addresses of sender and receiver.</li>
+                <li><strong>Flags / Fragment Offset:</strong> Used when splitting large packets.</li>
+            </ul>
+
+            <h3>2.3.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Encapsulation vs. De-encapsulation:</strong> Going down the sender's layers (7 → 1) wraps data in headers (Encapsulation); going up the receiver's layers (1 → 7) strips headers off (De-encapsulation).</li>
+                <li><strong>PDU (Protocol Data Unit) Names by Layer:</strong> Layer 4 = Segment, Layer 3 = Packet, Layer 2 = Frame, Layer 1 = Bits.</li>
+                <li><strong>Default TTL Fingerprinting:</strong> Nmap and attackers use the IPv4 TTL field to guess the target OS—Linux defaults to 64, Windows defaults to 128.</li>
+            </ul>
+
+            <h3>2.4. Transport Layer: TCP vs. UDP vs. SCTP</h3>
+
+            <p><strong>TCP (Transmission Control Protocol):</strong></p>
+            <ul>
+                <li>Connection-oriented, uses a 3-Way Handshake (SYN, SYN-ACK, ACK).</li>
+                <li>Guarantees ordered delivery with error recovery.</li>
+                <li>Heavier header (20–60 bytes).</li>
+                <li>Used for HTTPS, SSH, FTP, SMTP.</li>
+            </ul>
+
+            <p><strong>UDP (User Datagram Protocol):</strong></p>
+            <ul>
+                <li>Connectionless ("fire and forget"), no handshake.</li>
+                <li>No guaranteed delivery or sequencing.</li>
+                <li>Tiny fixed header (8 bytes), ultra-fast.</li>
+                <li>Used for DNS queries, VoIP, online gaming, live video streaming.</li>
+            </ul>
+
+            <p><strong>SCTP (Stream Control Transmission Protocol):</strong></p>
+            <ul>
+                <li>Combines TCP's reliability with UDP's message-oriented flexibility.</li>
+                <li>Used heavily in 4G/5G telecom signaling (SS7/Diameter).</li>
+                <li><strong>Multi-Streaming:</strong> Sends multiple independent data streams inside one connection so one stalled stream doesn't block the rest.</li>
+                <li><strong>Multi-Homing:</strong> One endpoint can use multiple IP addresses simultaneously for automatic failover.</li>
+                <li><strong>4-Way Handshake (INIT → INIT-ACK → COOKIE-ECHO → COOKIE-ACK):</strong> Defends against SYN Flood DDoS attacks because the server doesn't allocate memory until the client echoes back the cookie.</li>
+            </ul>
+
+            <h3>2.4.1. Exam Favorites — Missing Pieces</h3>
+            <ul>
+                <li><strong>Common Port Numbers:</strong>
+                    <ul>
+                        <li>FTP: 20/21</li>
+                        <li>SSH: 22</li>
+                        <li>SMTP: 25</li>
+                        <li>DNS: 53 (UDP/TCP)</li>
+                        <li>HTTP: 80</li>
+                        <li>HTTPS: 443</li>
+                    </ul>
+                </li>
+                <li><strong>TCP Flags:</strong> Beyond SYN and ACK, know <code>FIN</code> (graceful close), <code>RST</code> (abrupt reset), <code>PSH</code> (push data immediately), and <code>URG</code> (urgent data)—these are the exact flags Nmap manipulates during port scans.</li>
+            </ul>
+
+            <h2>3. Lab setup</h2>
+            <ul>
+                <li>Attacker: Kali VM, snapshot <code>pre-lab</code></li>
+                <li>Target: Metasploitable 2, IP to be assigned in lab session</li>
+                <li>Network mode: Host-only</li>
+            </ul>
+
+            <h2>4. Walkthrough</h2>
+            <p>Not applicable for this theoretical module. Hands-on walkthroughs will follow in subsequent labs, including Wireshark packet analysis and Nmap flag manipulation.</p>
+
+            <h2>5. Reading the output</h2>
+            <p>Not applicable for this theoretical module.</p>
+
+            <figure>
+                <img src="../assets/img/note-02-01.png" alt="OSI Model Diagram">
+                <figcaption>Fig 1 — The 7-layer OSI Model with PDU names and memory hook</figcaption>
+            </figure>
+
+            <h2>6. Detection</h2>
+            <p>Not applicable for this theoretical module. Detection mechanisms will be covered in the Security Testing lab module.</p>
+
+            <h2>7. Mitigation</h2>
+            <p>Not applicable for this theoretical module. Mitigation strategies will be covered in the Security Testing lab module.</p>
+
+            <h2>8. Questions I could now answer in an interview</h2>
+            <ul>
+                <li>What is the difference between the Deep Web and the Dark Web? <em>Answer: The Deep Web is any content not indexed by search engines (including private emails and bank statements). The Dark Web is a small, intentional subset of the Deep Web that uses onion routing (Tor) to hide server locations and user identities.</em></li>
+                <li>Explain the TCP 3-Way Handshake. <em>Answer: SYN (client requests connection) → SYN-ACK (server acknowledges and agrees) → ACK (client confirms receipt). This establishes a reliable connection before data transfer.</em></li>
+                <li>What is the difference between TCP and UDP? <em>Answer: TCP is connection-oriented, guarantees ordered delivery, and has a heavier header (20–60 bytes). UDP is connectionless, "fire and forget," has no guarantees, and has a tiny 8-byte header, making it faster for real-time applications.</em></li>
+                <li>What is an ASN and why is it important? <em>Answer: An Autonomous System Number is a unique ID given to a large network (like an ISP) so it can exchange routing tables on the Internet using BGP. It allows routers to know how to reach different networks.</em></li>
+                <li>How does Nmap use the IPv4 TTL field? <em>Answer: Nmap uses the default TTL value to fingerprint the target OS—Linux defaults to 64, Windows defaults to 128. By observing the TTL in response packets, attackers can infer the operating system.</em></li>
+            </ul>
+
+            <h2>9. Errors &amp; fixes</h2>
+            <ul>
+                <li>Confused Layer 2 PDU with Layer 3 PDU → Layer 2 = Frame, Layer 3 = Packet → Remember: "Frames travel locally, Packets travel globally."</li>
+                <li>Mixed up RIPE NCC and APNIC regions → RIPE = Europe/Middle East/Central Asia, APNIC = Asia-Pacific → Remember: "RIPE is West, APNIC is East."</li>
+            </ul>
+
+            <h2>10. Gaps &amp; next actions</h2>
+            <ul>
+                <li>[ ] Practice Wireshark packet captures to identify TCP flags and PDU names in real traffic</li>
+                <li>[ ] Run Nmap scans to observe TTL values and identify target OS</li>
+                <li>[ ] Topic to revisit after next class: SCTP 4-Way Handshake mechanics in detail</li>
+            </ul>
+
+            <h2>11. Sources</h2>
+            <ul>
+                <li>Class 2 course slides (uploaded by instructor)</li>
+                <li>IETF RFCs: rfc-editor.org</li>
+                <li>ICANN: icann.org</li>
+                <li>EC-Council CEH v12 Course Manual, Module 2</li>
+            </ul>
+
+            <h2>12. Review log</h2>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Recall score</th>
+                    <th>Notes</th>
+                </tr>
+                <tr>
+                    <td>2026-12-31</td>
+                    <td>blank-page rebuild: 7/10</td>
+                    <td>SCTP details need more review; otherwise solid on OSI, TCP/IP, and Internet standards</td>
+                </tr>
+            </table>
+        </article>
+
+        <footer>Note 02 · CS&amp;EH Manual</footer>
+    </div>
+</body>
+
+</html>
